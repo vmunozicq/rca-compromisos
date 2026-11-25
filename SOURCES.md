@@ -10,6 +10,7 @@ de Wayback, sin modificaciones de Internet Archive) y su SHA-256 queda registrad
 | --- | --- | --- | --- | --- | --- |
 | S01 | Modificación de instalaciones en Planta Osorno (Envases Impresos SpA), DIA, Los Lagos | 20231000118 | [seia.sea.gob.cl](https://seia.sea.gob.cl/archivos/2023/03/06/RCA_N__20231000118__Planta_Osorno_.pdf) | [archive.org 2024-08-07](https://web.archive.org/web/20240807164325/https://seia.sea.gob.cl/archivos/2023/03/06/RCA_N__20231000118__Planta_Osorno_.pdf) | 2026-11-25 |
 | S03 | Optimización Operacional Planta de Harina y Aceite de Pescado (Camanchaca S.A.), DIA, Tarapacá | 20230100158 | [seia.sea.gob.cl](https://seia.sea.gob.cl/archivos/2023/12/15/Camanchaca_SA._RCA_20230100158__14.12.2023__firmaDPR.pdf) | [archive.org 2025-07-23](https://web.archive.org/web/20250723180711/https://seia.sea.gob.cl/archivos/2023/12/15/Camanchaca_SA._RCA_20230100158__14.12.2023__firmaDPR.pdf) | 2026-11-25 |
+| S04 | Aumento productivo de bodega y Modificación de PTR de RILes de Viña MontGras (Agrícola San José de Peralillo S.A.), DIA, O'Higgins | expediente 2159859806 (la copia firmada no muestra el número de resolución) | [seia.sea.gob.cl](https://seia.sea.gob.cl/archivos/2024/11/20/2159859806_1717_0_RCA_DIA_APB_Y_MOD_PTR_VINA_MONTGRAS_V_FIRMADA.pdf) | [archive.org 2024-12-10](https://web.archive.org/web/20241210163756/https://seia.sea.gob.cl/archivos/2024/11/20/2159859806_1717_0_RCA_DIA_APB_Y_MOD_PTR_VINA_MONTGRAS_V_FIRMADA.pdf) | 2026-11-25 |
 
 Descartadas (el extractor las rechaza, que es el comportamiento esperado):
 

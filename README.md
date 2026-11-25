@@ -84,6 +84,7 @@ Resultados por RCA:
 | RCA | Páginas | Método | Compromisos | Citas verificadas | Con frecuencia |
 | --- | --- | --- | --- | --- | --- |
 | Camanchaca, harina y aceite de pescado (20230100158) | 110 | Sesión Claude Code | 93 | 90 (97 %) | 91 % |
+| Viña MontGras, bodega y planta de RILes (exp. 2159859806) | 300 | Sesión Claude Code | 84 | 84 (100 %) | 75 % |
 | Planta Osorno, Envases Impresos (20231000118) | 79 | _pendiente_ | | | |
 
 **Cómo se generaron.** Los resultados publicados se extrajeron dentro de una sesión de Claude Code
