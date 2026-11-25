@@ -63,3 +63,19 @@ def test_pipeline_completo_con_cliente_falso(rca_pdf, cliente_falso, tmp_path):
     ws = wb["Matriz"]
     assert ws["A5"].value == "C001" and ws["Q5"].value == "Pendiente"
     assert wb["Resumen"]["B3"].value == 4
+
+
+def test_detecta_rca_desfavorable(tmp_path, cliente_falso):
+    import pytest
+    from reportlab.pdfgen import canvas
+
+    from rca_extractor.pdf_text import calificacion
+
+    pdf = tmp_path / "rechazada.pdf"
+    c = canvas.Canvas(str(pdf))
+    c.drawString(50, 700, "RESUELVO: 1. Calificar desfavorablemente la Declaracion de Impacto Ambiental")
+    c.showPage()
+    c.save()
+    assert calificacion(leer_paginas(pdf)) == "desfavorable"
+    with pytest.raises(RuntimeError, match="DESFAVORABLEMENTE"):
+        extraer_rca(pdf, client=cliente_falso, progreso=lambda *_: None)

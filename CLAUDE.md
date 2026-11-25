@@ -14,6 +14,7 @@ Instrucciones para Claude Code en este repositorio. Proyecto personal de portafo
 - `src/rca_extractor/`: núcleo sin Streamlit. `pdf_text` (texto por página), `extractor` (API), `verificacion` (citas y duplicados), `excel` (matriz), `evaluacion` (precisión contra manual).
 - `app/streamlit_app.py`: solo interfaz; lee `data/processed/*.json`. **Nunca debe llamar a la API**: la demo pública no gasta créditos.
 - `tests/`: sin red ni API (cliente falso en `conftest.py`). `test_validacion.py` comprueba las métricas con un caso calculado a mano.
+- `data/sesion/<rca>.jsonl`: compromisos extraídos por Claude en una sesión de Claude Code (una línea por compromiso, formato `Compromiso`). Se arman con `python -m rca_extractor sesion`.
 - `data/raw/` es de solo lectura; toda RCA nueva va en `data/raw/fuentes.json` y `SOURCES.md`.
 
 ## API de Claude

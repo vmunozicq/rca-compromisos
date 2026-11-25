@@ -80,3 +80,15 @@ def trocear(paginas: list[Pagina], max_chars: int = 90_000, solape: int = 1) -> 
     if actual:
         bloques.append(actual)
     return bloques
+
+
+def calificacion(paginas: list[Pagina]) -> str | None:
+    """Lee el RESUELVO: "favorable", "desfavorable" o None si no se encuentra.
+    Una RCA desfavorable no genera compromisos exigibles."""
+    texto = " ".join(p.texto for p in paginas[-15:]).lower()
+    i = texto.rfind("resuelvo")
+    tramo = re.sub(r"\s+", " ", texto[i if i >= 0 else 0:])
+    m = re.search(r"calificar (des)?favorablemente", tramo)
+    if not m:
+        return None
+    return "desfavorable" if m.group(1) else "favorable"

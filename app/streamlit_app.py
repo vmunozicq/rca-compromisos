@@ -60,7 +60,12 @@ if not disponibles:
     st.stop()
 
 with st.sidebar:
-    elegido = st.selectbox("RCA", list(disponibles), format_func=lambda k: tabla(str(disponibles[k]))[1].get("proyecto") or k)
+    def _etiqueta(k):
+        m = tabla(str(disponibles[k]))[1]
+        via = "sesión Claude Code" if m.get("metodo") == "sesion_claude_code" else "API"
+        return f"{m.get('proyecto') or k} ({via})"
+
+    elegido = st.selectbox("RCA", list(disponibles), format_func=_etiqueta)
     df, meta = tabla(str(disponibles[elegido]))
     st.markdown("**Filtros**")
     comp = st.multiselect("Componente", sorted(df["componente"].unique()))
@@ -90,7 +95,11 @@ c1.metric("Compromisos", len(df))
 c2.metric("Citas verificadas", f"{100 * df['cita_verificada'].mean():.0f} %")
 c3.metric("Con frecuencia definida", f"{100 * df['frecuencia'].notna().mean():.0f} %")
 c4.metric("Páginas de la RCA", meta["paginas"])
-c5.metric("Costo de extracción", f"US$ {meta['costo_usd_estimado']:.2f}")
+if meta.get("metodo") == "sesion_claude_code":
+    c5.metric("Extracción", "Sesión Claude Code", help="Compromisos extraídos por Claude dentro de una sesión de Claude Code, "
+              "sin llamar a la API; pasan por la misma verificación de citas y deduplicación que el pipeline.")
+else:
+    c5.metric("Costo de extracción", f"US$ {meta['costo_usd_estimado']:.2f}")
 
 tab_m, tab_g, tab_v, tab_c = st.tabs(["Matriz", "Distribución", "Validación", "Cómo funciona"])
 

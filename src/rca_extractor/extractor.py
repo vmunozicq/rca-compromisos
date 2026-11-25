@@ -10,8 +10,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from . import prompts
-from .pdf_text import formatear_paginas, leer_paginas, sha256, trocear
-from .schema import CompromisoVerificado, Metadatos, ResultadoFragmento, ResultadoRCA
+from .pdf_text import calificacion, formatear_paginas, leer_paginas, sha256, trocear
+from .schema import Compromiso, CompromisoVerificado, Metadatos, ResultadoFragmento, ResultadoRCA
 from .verificacion import deduplicar, verificar_cita
 
 log = logging.getLogger(__name__)
@@ -78,6 +78,10 @@ def extraer_rca(
             "Parece escaneado; aplica OCR (p. ej. `ocrmypdf`) antes de extraer."
         )
 
+    if calificacion(paginas) == "desfavorable":
+        raise RuntimeError(
+            f"{pdf.name}: la RCA califica DESFAVORABLEMENTE el proyecto; no hay compromisos exigibles que extraer."
+        )
     bloques = trocear(paginas, max_chars=max_chars_bloque)
     crudos: list[dict] = []
     tok_in = tok_out = 0
@@ -120,6 +124,46 @@ def extraer_rca(
         f"costo estimado US${meta.costo_usd_estimado}"
     )
     return ResultadoRCA(metadatos=meta, compromisos=compromisos)
+
+
+def ensamblar_desde_sesion(
+    pdf: Path,
+    crudos: list[dict],
+    fuente_url: str | None = None,
+    proyecto: str | None = None,
+    numero_rca: str | None = None,
+) -> ResultadoRCA:
+    """Arma un resultado a partir de compromisos que Claude extrajo dentro de
+    una sesión de Claude Code (sin la API). Aplica exactamente la misma
+    validación de esquema, verificación de citas y deduplicación que el
+    pipeline, para que ambos resultados sean comparables."""
+    paginas = leer_paginas(pdf)
+    textos = {p.numero: p.texto for p in paginas}
+    if calificacion(paginas) == "desfavorable":
+        raise RuntimeError(
+            f"{pdf.name}: la RCA califica DESFAVORABLEMENTE el proyecto; no hay compromisos exigibles que extraer."
+        )
+    filas = []
+    for c in crudos:
+        d = Compromiso.model_validate(c).model_dump(mode="json")
+        d["pagina_inicio"] = min(max(d["pagina_inicio"], 1), len(paginas))
+        d["pagina_fin"] = min(max(d["pagina_fin"], d["pagina_inicio"]), len(paginas))
+        ok, sim, pag = verificar_cita(d["cita_textual"], d["pagina_inicio"], textos)
+        d.update(cita_verificada=ok, similitud_cita=sim, pagina_cita_encontrada=pag)
+        filas.append(d)
+    filas.sort(key=lambda d: (d["pagina_inicio"], d["pagina_fin"]))
+    unicos = deduplicar(filas)
+    meta = Metadatos(
+        archivo=pdf.name, sha256=sha256(pdf), paginas=len(paginas),
+        modelo=f"{MODELO} (sesión Claude Code)", metodo="sesion_claude_code",
+        fecha_extraccion=datetime.now(UTC).isoformat(timespec="seconds"),
+        fuente_url=fuente_url, proyecto=proyecto, numero_rca=numero_rca,
+        paginas_sin_texto=[p.numero for p in paginas if not p.tiene_texto],
+    )
+    return ResultadoRCA(
+        metadatos=meta,
+        compromisos=[CompromisoVerificado(id=f"C{n:03d}", **c) for n, c in enumerate(unicos, start=1)],
+    )
 
 
 def guardar(resultado: ResultadoRCA, destino: Path) -> Path:

@@ -9,11 +9,14 @@ de Wayback, sin modificaciones de Internet Archive) y su SHA-256 queda registrad
 | source_id | Proyecto | RCA | URL original (SEIA) | Copia usada | Fecha de consulta |
 | --- | --- | --- | --- | --- | --- |
 | S01 | Modificación de instalaciones en Planta Osorno (Envases Impresos SpA), DIA, Los Lagos | 20231000118 | [seia.sea.gob.cl](https://seia.sea.gob.cl/archivos/2023/03/06/RCA_N__20231000118__Planta_Osorno_.pdf) | [archive.org 2024-08-07](https://web.archive.org/web/20240807164325/https://seia.sea.gob.cl/archivos/2023/03/06/RCA_N__20231000118__Planta_Osorno_.pdf) | 2026-11-25 |
-| S02 | Planta Gasificadora WTE y Valorización de Residuos (Rexin SpA), DIA, Los Lagos | 202310001103 | [seia.sea.gob.cl](https://seia.sea.gob.cl/archivos/2023/09/29/RCA_N__202310001103__WTE_y_Valorizacion_Residuos_.pdf) | [archive.org 2024-11-05](https://web.archive.org/web/20241105062527/https://seia.sea.gob.cl/archivos/2023/09/29/RCA_N__202310001103__WTE_y_Valorizacion_Residuos_.pdf) | 2026-11-25 |
 | S03 | Optimización Operacional Planta de Harina y Aceite de Pescado (Camanchaca S.A.), DIA, Tarapacá | 20230100158 | [seia.sea.gob.cl](https://seia.sea.gob.cl/archivos/2023/12/15/Camanchaca_SA._RCA_20230100158__14.12.2023__firmaDPR.pdf) | [archive.org 2025-07-23](https://web.archive.org/web/20250723180711/https://seia.sea.gob.cl/archivos/2023/12/15/Camanchaca_SA._RCA_20230100158__14.12.2023__firmaDPR.pdf) | 2026-11-25 |
 
-Descartada: RCA del proyecto GLP Gasco (2023), porque sus 146 páginas son imágenes escaneadas sin texto.
-El extractor la rechaza con aviso de aplicar OCR, que es el comportamiento esperado.
+Descartadas (el extractor las rechaza, que es el comportamiento esperado):
+
+- RCA del proyecto GLP Gasco (2023): sus 146 páginas son imágenes escaneadas sin texto; el extractor pide aplicar OCR.
+- RCA 202310001103, Planta Gasificadora WTE y Valorización de Residuos (Rexin SpA): el RESUELVO **califica
+  desfavorablemente** el proyecto, así que no genera compromisos exigibles. Se detectó leyendo el documento y
+  desde entonces el extractor revisa la calificación antes de extraer.
 
 Reglas:
 

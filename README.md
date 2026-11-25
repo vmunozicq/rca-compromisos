@@ -54,6 +54,9 @@ de página o parafrasear, y aquí eso no pasa en silencio.
 
 - La RCA debe tener capa de texto. Las escaneadas se detectan y se rechazan con aviso de aplicar OCR.
 - Solo se procesa la resolución, no anexos, adendas ni el ICE.
+- RCA desfavorables (el RESUELVO dice "calificar desfavorablemente") se rechazan: no generan compromisos exigibles.
+- En tablas a dos columnas, pdfplumber intercala el texto de ambas columnas. Una cita copiada del PDF puede
+  quedar "no verificada" aunque sea literal; esas filas se marcan para revisión, no se descartan.
 - La herramienta propone; no decide si un compromiso se cumple ni reemplaza la lectura de la RCA.
 - Datos: solo RCA públicas del SEIA. Fuentes y SHA-256 en [`SOURCES.md`](SOURCES.md).
 
@@ -76,11 +79,19 @@ y se comparó con la extracción automática.
 Cómo se calcula cada métrica: [`validacion/README.md`](validacion/README.md). Las fórmulas se prueban
 con un caso calculado a mano en [`tests/test_validacion.py`](tests/test_validacion.py).
 
-Resultados de las tres RCA:
+Resultados por RCA:
 
-| RCA | Páginas | Compromisos | Citas verificadas | Costo API |
-| --- | --- | --- | --- | --- |
-| _pendiente_ | | | | |
+| RCA | Páginas | Método | Compromisos | Citas verificadas | Con frecuencia |
+| --- | --- | --- | --- | --- | --- |
+| Camanchaca, harina y aceite de pescado (20230100158) | 110 | Sesión Claude Code | 93 | 90 (97 %) | 91 % |
+| Planta Osorno, Envases Impresos (20231000118) | 79 | _pendiente_ | | | |
+
+**Cómo se generaron.** Los resultados publicados se extrajeron dentro de una sesión de Claude Code
+(modelo `claude-opus-5-5`), sin llamar a la API: Claude leyó el texto por página y escribió cada compromiso
+en `data/sesion/<RCA>.jsonl` con el mismo esquema que usa la API. `python -m rca_extractor sesion` los pasa por
+exactamente la misma validación de esquema, verificación de citas y deduplicación que el pipeline
+(`metodo: "sesion_claude_code"` en los metadatos). El pipeline por API (`extraer`) está listo para
+reproducirlos; cuando se corra, sus resultados quedarán al lado (`<RCA>.json`) para comparar ambos métodos.
 
 ## 5. Demo
 
@@ -109,6 +120,8 @@ python -m rca_extractor extraer --todas # o: extraer data/raw/<archivo>.pdf
 ```
 
 Cada RCA genera `data/processed/<archivo>.json` y `<archivo>_matriz.xlsx`, e imprime el costo estimado.
+Las extracciones hechas en sesión se arman con `python -m rca_extractor sesion data/raw/<archivo>.pdf`
+(genera `<archivo>_sesion.json`).
 
 ## 6. Estructura
 
@@ -127,8 +140,9 @@ docs/                modelo de una página
 Yo definí el criterio de qué es un compromiso fiscalizable, los campos de la matriz y el protocolo de
 validación ([`docs/modelo.md`](docs/modelo.md)), e hice la extracción manual de referencia.
 [Claude Code](https://claude.com/claude-code) escribió el código, los tests, la interfaz y el prompt a
-partir de ese documento. La extracción en sí la hace la API de Claude; la validación es la forma de
-saber cuánto confiar en ella.
+partir de ese documento. Las extracciones publicadas las hizo Claude dentro de la misma sesión de
+Claude Code (ver sección 4); el pipeline por API las reproduce. La validación es la forma de saber
+cuánto confiar en cualquiera de las dos.
 
 ## Licencia y cita
 

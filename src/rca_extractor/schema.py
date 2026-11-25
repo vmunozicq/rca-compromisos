@@ -116,6 +116,7 @@ class Metadatos(BaseModel):
     sha256: str
     paginas: int
     modelo: str
+    metodo: str = "api"  # "api" (pipeline) o "sesion_claude_code" (extracción hecha en una sesión de Claude Code)
     fecha_extraccion: str
     fuente_url: str | None = None
     proyecto: str | None = None

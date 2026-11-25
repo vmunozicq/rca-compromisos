@@ -3,6 +3,7 @@
     python -m rca_extractor descargar                      # baja las RCA de data/raw/fuentes.json
     python -m rca_extractor extraer data/raw/RCA_x.pdf     # llama a la API (requiere ANTHROPIC_API_KEY)
     python -m rca_extractor extraer --todas                # todas las de fuentes.json
+    python -m rca_extractor sesion data/raw/RCA_x.pdf      # arma el resultado desde data/sesion/RCA_x.jsonl (sin API)
     python -m rca_extractor excel data/processed/RCA_x.json
     python -m rca_extractor plantilla data/raw/RCA_x.pdf   # plantilla de validación manual
     python -m rca_extractor evaluar --manual validacion/manual_x.xlsx --auto data/processed/RCA_x.json
@@ -63,6 +64,28 @@ def cmd_extraer(args) -> None:
         print(f"  guardado {js.relative_to(RAIZ)} y {xl.relative_to(RAIZ)}")
 
 
+def cmd_sesion(args) -> None:
+    """Compromisos extraídos por Claude dentro de una sesión de Claude Code,
+    guardados en data/sesion/<rca>.jsonl. Pasan por la misma validación,
+    verificación de citas y deduplicación que el pipeline de la API."""
+    from .excel import generar_excel
+    from .extractor import ensamblar_desde_sesion, guardar
+
+    fuentes = {f["archivo"]: f for f in _fuentes()}
+    for pdf in map(Path, args.pdf):
+        f = fuentes.get(pdf.name, {})
+        jsonl = RAIZ / "data" / "sesion" / f"{pdf.stem}.jsonl"
+        crudos = [json.loads(linea) for linea in jsonl.read_text(encoding="utf-8").splitlines() if linea.strip()]
+        r = ensamblar_desde_sesion(
+            pdf, crudos, fuente_url=f.get("url_original"), proyecto=f.get("proyecto"), numero_rca=f.get("numero_rca")
+        )
+        js = guardar(r, PROCESSED / f"{pdf.stem}_sesion.json")
+        xl = generar_excel(r, PROCESSED / f"{pdf.stem}_sesion_matriz.xlsx")
+        ok = sum(c.cita_verificada for c in r.compromisos)
+        print(f"{pdf.name}: {len(crudos)} filas → {len(r.compromisos)} compromisos, {ok} citas verificadas")
+        print(f"  guardado {js.relative_to(RAIZ)} y {xl.relative_to(RAIZ)}")
+
+
 def cmd_excel(args) -> None:
     from .excel import generar_excel
     from .extractor import cargar
@@ -112,6 +135,9 @@ def main(argv=None) -> None:
     e.add_argument("--todas", action="store_true")
     e.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
     e.set_defaults(fn=cmd_extraer)
+    s = sub.add_parser("sesion")
+    s.add_argument("pdf", nargs="+")
+    s.set_defaults(fn=cmd_sesion)
     x = sub.add_parser("excel")
     x.add_argument("json", nargs="+")
     x.set_defaults(fn=cmd_excel)
