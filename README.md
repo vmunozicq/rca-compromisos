@@ -3,7 +3,7 @@
 > Convierte una Resolución de Calificación Ambiental (SEIA, Chile) en una matriz de cumplimiento lista
 > para seguimiento: qué hacer, cada cuánto, quién y cómo se acredita, con la página y la cita textual que lo respaldan.
 
-[![CI](https://github.com/Vicho1996/rca-compromisos/actions/workflows/ci.yml/badge.svg)](https://github.com/Vicho1996/rca-compromisos/actions/workflows/ci.yml)
+[![CI](https://github.com/vmunozicq/rca-compromisos/actions/workflows/ci.yml/badge.svg)](https://github.com/vmunozicq/rca-compromisos/actions/workflows/ci.yml)
 [![Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://NOMBRE-APP.streamlit.app)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
 
@@ -92,7 +92,7 @@ Resultados de las tres RCA:
 ### Ejecutar en local
 
 ```bash
-git clone https://github.com/Vicho1996/rca-compromisos.git
+git clone https://github.com/vmunozicq/rca-compromisos.git
 cd rca-compromisos
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt && pip install -e .
@@ -135,4 +135,4 @@ saber cuánto confiar en ella.
 Código bajo licencia [MIT](LICENSE). Las RCA son documentos públicos del Servicio de Evaluación Ambiental (ver [`SOURCES.md`](SOURCES.md)).
 Herramienta de apoyo: no constituye asesoría de cumplimiento ambiental.
 
-Proyecto personal de Vicente Muñoz, Ingeniero Civil Químico. [LinkedIn](https://www.linkedin.com/in/vicente-mu%C3%B1oz-748aa2230) · [Otros proyectos](https://github.com/Vicho1996)
+Proyecto personal de Vicente Muñoz, Ingeniero Civil Químico. [LinkedIn](https://www.linkedin.com/in/vicente-mu%C3%B1oz-748aa2230) · [Otros proyectos](https://github.com/vmunozicq)
