@@ -1,0 +1,138 @@
+# Extractor de compromisos ambientales de RCA
+
+> Convierte una Resolución de Calificación Ambiental (SEIA, Chile) en una matriz de cumplimiento lista
+> para seguimiento: qué hacer, cada cuánto, quién y cómo se acredita, con la página y la cita textual que lo respaldan.
+
+[![CI](https://github.com/Vicho1996/rca-compromisos/actions/workflows/ci.yml/badge.svg)](https://github.com/Vicho1996/rca-compromisos/actions/workflows/ci.yml)
+[![Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://NOMBRE-APP.streamlit.app)
+[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
+
+<!-- TODO(Vicente): grabar docs/demo.gif con la app y descomentar -->
+<!-- ![Demo](docs/demo.gif) -->
+
+**English summary.** Chilean environmental approvals (RCA) bind the project owner to dozens of
+commitments scattered across 50 to 300 pages. This tool sends the RCA, page by page, to Claude with a
+strict JSON schema, then checks every extracted commitment against the actual page text: each one must
+carry a verbatim quote that is found on the cited page, or it is flagged for human review. The output
+is an Excel compliance matrix and a Streamlit viewer. Accuracy is measured against a manual extraction
+of one RCA (recall, precision and per-field accuracy below).
+
+---
+
+## 1. Problema
+
+Al aprobarse un proyecto en el SEIA, el titular queda obligado por su RCA: medidas de mitigación,
+monitoreos, condiciones y compromisos voluntarios que la SMA fiscaliza. Hoy el encargado ambiental
+lee la RCA y arma a mano una planilla de seguimiento, una tarea de horas que se repite en cada proyecto
+y donde una omisión se paga en un procedimiento sancionatorio. Esta herramienta hace el primer borrador
+de esa planilla y deja trazado de dónde salió cada fila.
+
+## 2. Modelo
+
+El "modelo" es el criterio de qué cuenta como compromiso fiscalizable y el procedimiento para extraerlo
+sin perder trazabilidad. Detalle en [`docs/modelo.md`](docs/modelo.md).
+
+```
+PDF ──► texto por página (pdfplumber) ──► bloques de ~90 mil caracteres con marcas "=== PÁGINA N ==="
+    ──► Claude (claude-opus-5-5, salida JSON con esquema Pydantic)
+    ──► verificación de la cita en la página real (±1) ──► deduplicación ──► JSON + matriz Excel
+```
+
+| Campo | Contenido |
+| --- | --- |
+| Tipo | mitigación, reparación, compensación, seguimiento, condición, voluntario, PAS, normativa, contingencia |
+| Componente | aire, ruido, aguas, RILes, suelo, residuos, sustancias peligrosas, flora, fauna, medio humano… |
+| Fase | construcción, operación, cierre, todas |
+| Frecuencia, plazo, responsable, medio de verificación, indicador | texto literal de la RCA, o vacío si no lo dice |
+| Página y cita textual | página del PDF y 10 a 40 palabras copiadas literalmente |
+| Cita verificada | sí si la cita aparece en la página citada con similitud ≥ 85/100 |
+
+La verificación de citas es lo que hace auditable el resultado: un modelo de lenguaje puede equivocarse
+de página o parafrasear, y aquí eso no pasa en silencio.
+
+## 3. Supuestos y límites
+
+- La RCA debe tener capa de texto. Las escaneadas se detectan y se rechazan con aviso de aplicar OCR.
+- Solo se procesa la resolución, no anexos, adendas ni el ICE.
+- La herramienta propone; no decide si un compromiso se cumple ni reemplaza la lectura de la RCA.
+- Datos: solo RCA públicas del SEIA. Fuentes y SHA-256 en [`SOURCES.md`](SOURCES.md).
+
+## 4. Validación
+
+<!-- TODO: completar con validacion/resultado_<RCA>.md cuando esté la extracción manual. No inventar cifras. -->
+
+Una RCA se extrajo a mano (sin mirar la salida del modelo) con la plantilla de [`validacion/`](validacion/README.md),
+y se comparó con la extracción automática.
+
+| Métrica | Resultado |
+| --- | --- |
+| Compromisos en la extracción manual | _pendiente_ |
+| Recall (cobertura) | _pendiente_ |
+| Precisión | _pendiente_ |
+| Página correcta | _pendiente_ |
+| Frecuencia / responsable / medio de verificación correctos | _pendiente_ |
+| Tiempo manual vs. automático | _pendiente_ |
+
+Cómo se calcula cada métrica: [`validacion/README.md`](validacion/README.md). Las fórmulas se prueban
+con un caso calculado a mano en [`tests/test_validacion.py`](tests/test_validacion.py).
+
+Resultados de las tres RCA:
+
+| RCA | Páginas | Compromisos | Citas verificadas | Costo API |
+| --- | --- | --- | --- | --- |
+| _pendiente_ | | | | |
+
+## 5. Demo
+
+- App en línea: https://NOMBRE-APP.streamlit.app
+- Elige una RCA en la barra lateral, filtra por componente o fase, abre el detalle de un compromiso para
+  ver su cita y descarga la matriz en Excel.
+- **La demo muestra resultados ya calculados** (`data/processed/`): no llama a la API, así que las visitas no gastan créditos.
+
+### Ejecutar en local
+
+```bash
+git clone https://github.com/Vicho1996/rca-compromisos.git
+cd rca-compromisos
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt -r requirements-dev.txt && pip install -e .
+pytest
+streamlit run app/streamlit_app.py
+```
+
+### Procesar una RCA nueva (usa la API de Claude)
+
+```bash
+export ANTHROPIC_API_KEY=...            # https://console.anthropic.com
+python -m rca_extractor descargar       # baja las RCA listadas en data/raw/fuentes.json
+python -m rca_extractor extraer --todas # o: extraer data/raw/<archivo>.pdf
+```
+
+Cada RCA genera `data/processed/<archivo>.json` y `<archivo>_matriz.xlsx`, e imprime el costo estimado.
+
+## 6. Estructura
+
+```
+src/rca_extractor/   núcleo: pdf_text, extractor, verificacion, excel, evaluacion, schema, prompts
+app/                 interfaz Streamlit (solo lee resultados)
+tests/               pytest sin red: RCA sintética + cliente falso de la API
+data/raw/            fuentes.json (los PDF se descargan, no se versionan)
+data/processed/      resultados JSON y matrices Excel (sí se versionan: los lee la demo)
+validacion/          plantilla manual, revisión y resultado de la validación
+docs/                modelo de una página
+```
+
+## 7. Hecho con Claude Code
+
+Yo definí el criterio de qué es un compromiso fiscalizable, los campos de la matriz y el protocolo de
+validación ([`docs/modelo.md`](docs/modelo.md)), e hice la extracción manual de referencia.
+[Claude Code](https://claude.com/claude-code) escribió el código, los tests, la interfaz y el prompt a
+partir de ese documento. La extracción en sí la hace la API de Claude; la validación es la forma de
+saber cuánto confiar en ella.
+
+## Licencia y cita
+
+Código bajo licencia [MIT](LICENSE). Las RCA son documentos públicos del Servicio de Evaluación Ambiental (ver [`SOURCES.md`](SOURCES.md)).
+Herramienta de apoyo: no constituye asesoría de cumplimiento ambiental.
+
+Proyecto personal de Vicente Muñoz, Ingeniero Civil Químico. [LinkedIn](https://www.linkedin.com/in/vicente-mu%C3%B1oz-748aa2230) · [Otros proyectos](https://github.com/Vicho1996)

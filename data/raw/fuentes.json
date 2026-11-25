@@ -1,0 +1,26 @@
+[
+  {
+    "archivo": "RCA_20231000118_Planta_Osorno.pdf",
+    "proyecto": "Planta Osorno",
+    "numero_rca": "20231000118",
+    "url_original": "https://seia.sea.gob.cl/archivos/2023/03/06/RCA_N__20231000118__Planta_Osorno_.pdf",
+    "url_descarga": "https://web.archive.org/web/20240807164325id_/https://seia.sea.gob.cl/archivos/2023/03/06/RCA_N__20231000118__Planta_Osorno_.pdf",
+    "sha256": null
+  },
+  {
+    "archivo": "RCA_202310001103_WTE_Valorizacion_Residuos.pdf",
+    "proyecto": "WTE y Valorización de Residuos",
+    "numero_rca": "202310001103",
+    "url_original": "https://seia.sea.gob.cl/archivos/2023/09/29/RCA_N__202310001103__WTE_y_Valorizacion_Residuos_.pdf",
+    "url_descarga": "https://web.archive.org/web/20241105062527id_/https://seia.sea.gob.cl/archivos/2023/09/29/RCA_N__202310001103__WTE_y_Valorizacion_Residuos_.pdf",
+    "sha256": null
+  },
+  {
+    "archivo": "RCA_GLP_Gasco.pdf",
+    "proyecto": "GLP Gasco",
+    "numero_rca": null,
+    "url_original": "https://seia.sea.gob.cl/archivos/2023/04/10/2b2_RCA_GLP_GASCO.pdf",
+    "url_descarga": "https://web.archive.org/web/20240808143229id_/https://seia.sea.gob.cl/archivos/2023/04/10/2b2_RCA_GLP_GASCO.pdf",
+    "sha256": null
+  }
+]
