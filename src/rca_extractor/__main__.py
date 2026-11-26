@@ -96,12 +96,20 @@ def cmd_excel(args) -> None:
 
 
 def cmd_plantilla(args) -> None:
-    from .evaluacion import crear_plantilla
+    from .evaluacion import crear_plantilla, sortear_paginas
     from .pdf_text import leer_paginas
 
     pdf = Path(args.pdf)
     n = len(leer_paginas(pdf)) if pdf.exists() else None
-    print(crear_plantilla(VALIDACION / f"manual_{pdf.stem}.xlsx", pdf.name, n))
+    muestra = tramo = None
+    if args.muestra:
+        if not (args.desde and args.hasta):
+            sys.exit("--muestra requiere --desde y --hasta (tramo de la RCA con obligaciones)")
+        tramo = (args.desde, args.hasta)
+        muestra = sortear_paginas(args.desde, args.hasta, args.muestra, args.semilla)
+        print(f"Páginas sorteadas: {muestra}")
+    print(crear_plantilla(VALIDACION / f"manual_{pdf.stem}.xlsx", pdf.name, n,
+                          muestra=muestra, tramo=tramo, semilla=args.semilla))
 
 
 def cmd_evaluar(args) -> None:
@@ -109,7 +117,8 @@ def cmd_evaluar(args) -> None:
     from .extractor import cargar
 
     auto = cargar(Path(args.auto))
-    manual = ev.leer_manual(Path(args.manual))
+    muestra = ev.leer_muestra(Path(args.manual))
+    manual = ev.leer_manual(Path(args.manual), muestra)
     pares = ev.emparejar(manual, auto)
     rev_path = Path(args.revision) if args.revision else VALIDACION / f"revision_{Path(args.auto).stem}.xlsx"
     if not rev_path.exists():
@@ -117,7 +126,7 @@ def cmd_evaluar(args) -> None:
         print(f"Creada hoja de revisión de no emparejados: {rev_path}")
         print("Marca el veredicto de cada fila y vuelve a correr este comando para la precisión final.")
     revision = ev.leer_revision(rev_path)
-    m = ev.calcular_metricas(manual, auto, pares, revision)
+    m = ev.calcular_metricas(manual, auto, pares, revision, muestra)
     md = ev.reporte_markdown(m, auto)
     print(md)
     base = VALIDACION / f"resultado_{Path(args.auto).stem}"
@@ -143,6 +152,10 @@ def main(argv=None) -> None:
     x.set_defaults(fn=cmd_excel)
     p = sub.add_parser("plantilla")
     p.add_argument("pdf")
+    p.add_argument("--muestra", type=int, help="N páginas a sortear en vez de leer la RCA completa")
+    p.add_argument("--desde", type=int, help="primera página del tramo con obligaciones")
+    p.add_argument("--hasta", type=int, help="última página del tramo con obligaciones")
+    p.add_argument("--semilla", type=int, default=2026, help="semilla del sorteo (reproducible)")
     p.set_defaults(fn=cmd_plantilla)
     v = sub.add_parser("evaluar")
     v.add_argument("--manual", required=True)

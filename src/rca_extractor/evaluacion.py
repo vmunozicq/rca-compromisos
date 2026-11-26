@@ -23,6 +23,7 @@ Métricas:
 from __future__ import annotations
 
 import json
+import random
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -49,17 +50,50 @@ UMBRAL_CAMPO = 70.0
 VEREDICTOS = ["válido (omitido en manual)", "falso positivo", "duplicado", "dudoso"]
 
 
+# ---------------------------------------------------------------- muestra de páginas
+def sortear_paginas(desde: int, hasta: int, n: int, semilla: int) -> list[int]:
+    """Muestra aleatoria simple, sin reemplazo y reproducible, de páginas del
+    tramo [desde, hasta]. Se sortea sobre el tramo de la RCA donde están las
+    obligaciones (no sobre las páginas que extrajo el modelo), para no sesgar
+    el recall a favor del modelo."""
+    if not 1 <= desde <= hasta:
+        raise ValueError("Tramo de páginas inválido")
+    universo = list(range(desde, hasta + 1))
+    return sorted(random.Random(semilla).sample(universo, min(n, len(universo))))
+
+
+def leer_muestra(path: Path) -> list[int]:
+    """Páginas sorteadas guardadas en la plantilla; lista vacía si es RCA completa."""
+    wb = load_workbook(path, read_only=True)
+    if "Muestra" not in wb.sheetnames:
+        return []
+    return [int(r[0]) for r in wb["Muestra"].iter_rows(min_row=2, values_only=True) if r and r[0] is not None]
+
+
 # ---------------------------------------------------------------- plantilla
-def crear_plantilla(destino: Path, archivo_rca: str = "", paginas: int | None = None) -> Path:
+def crear_plantilla(
+    destino: Path,
+    archivo_rca: str = "",
+    paginas: int | None = None,
+    muestra: list[int] | None = None,
+    tramo: tuple[int, int] | None = None,
+    semilla: int | None = None,
+) -> Path:
     wb = Workbook()
     ins = wb.active
     ins.title = "Instrucciones"
+    lectura = (
+        "1. Lee la RCA completa ANTES de mirar la matriz generada por el modelo (evita sesgo)."
+        if not muestra else
+        f"1. Lee SOLO estas {len(muestra)} páginas, completas: {', '.join(map(str, muestra))}. "
+        "No mires la matriz del modelo antes de terminar."
+    )
     lineas = [
         "Plantilla de extracción manual de compromisos (gold standard)",
         "",
         f"RCA: {archivo_rca or '(nombre del PDF)'}" + (f" · {paginas} páginas" if paginas else ""),
         "",
-        "1. Lee la RCA completa ANTES de mirar la matriz generada por el modelo (evita sesgo).",
+        lectura,
         "2. En la hoja 'Manual', una fila por obligación verificable del titular: medidas de",
         "   mitigación/reparación/compensación, planes de seguimiento, condiciones, compromisos",
         "   voluntarios, PAS con exigencias concretas y obligaciones de informar.",
@@ -72,6 +106,14 @@ def crear_plantilla(destino: Path, archivo_rca: str = "", paginas: int | None = 
         "",
         "Después: python -m rca_extractor evaluar --manual <este archivo> --auto <json>",
     ]
+    if muestra:
+        lineas += [
+            "",
+            f"Muestra: {len(muestra)} páginas sorteadas al azar entre la {tramo[0]} y la {tramo[1]} "
+            f"(semilla {semilla}), el tramo de la RCA con obligaciones.",
+            "Anota solo compromisos que estén en esas páginas. Si uno empieza en una página sorteada",
+            "y sigue en la siguiente, anótalo con la página sorteada.",
+        ]
     for i, t in enumerate(lineas, start=1):
         ins.cell(row=i, column=1, value=t)
     ins["A1"].font = Font(bold=True, size=13)
@@ -89,16 +131,25 @@ def crear_plantilla(destino: Path, archivo_rca: str = "", paginas: int | None = 
         ws.column_dimensions[c.column_letter].width = ancho
     for i in range(3, 203):
         ws.cell(row=i, column=1, value=f"M{i - 2:03d}")
-    dv = DataValidation(type="whole", operator="greaterThan", formula1="0", allow_blank=True)
+    if muestra:
+        dv = DataValidation(type="list", formula1='"' + ",".join(map(str, muestra)) + '"', allow_blank=True)
+    else:
+        dv = DataValidation(type="whole", operator="greaterThan", formula1="0", allow_blank=True)
     dv.add("B3:B202")
     ws.add_data_validation(dv)
     ws.freeze_panes = "A3"
+    if muestra:
+        hm = wb.create_sheet("Muestra")
+        hm["A1"] = "pagina"
+        hm["A1"].font = Font(bold=True)
+        for i, p in enumerate(muestra, start=2):
+            hm.cell(row=i, column=1, value=p)
     destino.parent.mkdir(parents=True, exist_ok=True)
     wb.save(destino)
     return destino
 
 
-def leer_manual(path: Path) -> pd.DataFrame:
+def leer_manual(path: Path, muestra: list[int] | None = None) -> pd.DataFrame:
     df = pd.read_excel(path, sheet_name="Manual", skiprows=[1], dtype=str)
     df = df[df["compromiso"].notna() & (df["compromiso"].str.strip() != "")].copy()
     df["pagina"] = pd.to_numeric(df["pagina"], errors="coerce")
@@ -106,6 +157,10 @@ def leer_manual(path: Path) -> pd.DataFrame:
         faltan = df.loc[df["pagina"].isna(), "id_manual"].tolist()
         raise ValueError(f"Filas manuales sin página válida: {faltan}")
     df["pagina"] = df["pagina"].astype(int)
+    if muestra:
+        fuera = df.loc[~df["pagina"].isin(muestra), "id_manual"].tolist()
+        if fuera:
+            raise ValueError(f"Filas manuales fuera de las páginas sorteadas: {fuera}")
     for c in ("frecuencia", "responsable", "medio_verificacion"):
         df[c] = df[c].where(df[c].notna(), None)
     return df.reset_index(drop=True)
@@ -200,9 +255,15 @@ class Metricas:
     exactitud_campos: dict[str, float] = field(default_factory=dict)
     citas_verificadas: float = 0.0
     no_encontrados: list[str] = field(default_factory=list)
+    paginas_muestra: list[int] = field(default_factory=list)
 
 
-def calcular_metricas(manual: pd.DataFrame, auto: ResultadoRCA, pares, revision: dict[str, str]) -> Metricas:
+def calcular_metricas(
+    manual: pd.DataFrame, auto: ResultadoRCA, pares, revision: dict[str, str], muestra: list[int] | None = None
+) -> Metricas:
+    """Con `muestra`, el recall se estima solo sobre esas páginas (la lista
+    manual cubre solo esas); la precisión sigue siendo sobre todo lo que
+    extrajo el modelo, gracias a la revisión de los no emparejados."""
     n_m, n_a, n_p = len(manual), len(auto.compromisos), len(pares)
     emparejados = {auto.compromisos[j].id for _, j, _ in pares}
     extra = [c.id for c in auto.compromisos if c.id not in emparejados]
@@ -230,6 +291,7 @@ def calcular_metricas(manual: pd.DataFrame, auto: ResultadoRCA, pares, revision:
         n_sin_revisar=sin_revisar, recall=round(recall, 3), precision=round(precision, 3),
         precision_estricta=round(precision_estricta, 3), f1=round(f1, 3),
         exactitud_campos=exact, citas_verificadas=round(citas, 3), no_encontrados=no_encontrados,
+        paginas_muestra=list(muestra or []),
     )
 
 
@@ -253,6 +315,9 @@ def reporte_markdown(m: Metricas, auto: ResultadoRCA) -> str:
     ]
     out = [f"## Validación · {auto.metadatos.archivo}", "", "| Métrica | Valor |", "| --- | --- |"]
     out += [f"| {a} | {b} |" for a, b in filas]
+    if m.paginas_muestra:
+        out += ["", f"Recall estimado sobre una muestra de {len(m.paginas_muestra)} páginas sorteadas "
+                f"({', '.join(map(str, m.paginas_muestra))}). La precisión cubre todos los compromisos del modelo."]
     if m.no_encontrados:
         out += ["", f"Compromisos manuales que el modelo no encontró: {', '.join(m.no_encontrados)}"]
     return "\n".join(out) + "\n"

@@ -26,6 +26,20 @@ a mano por un ingeniero sobre la misma RCA.
 4. En `revision_<RCA>.xlsx` marca cada fila: *válido (omitido en manual)*, *falso positivo*, *duplicado* o *dudoso*.
    Vuelve a correr el paso 3. El resultado queda en `resultado_<RCA>.md` y `.json`, y la app lo muestra en la pestaña Validación.
 
+## Validación por muestra (la que se usa en Osorno)
+
+Leer una RCA completa toma horas. Como alternativa, la plantilla puede pedir solo una muestra de páginas
+sorteadas al azar dentro del tramo con obligaciones (considerandos de PAS, normativa y compromisos):
+
+```bash
+python -m rca_extractor plantilla data/raw/<RCA>.pdf --muestra 15 --desde 25 --hasta 78 --semilla 2026
+```
+
+Las páginas se sortean sobre el tramo de la RCA, no sobre lo que extrajo el modelo, para no inflar el recall.
+El recall se estima solo en esas páginas; la precisión sigue cubriendo **todos** los compromisos del modelo,
+porque los que no calzan con tu lista pasan a la hoja de revisión (paso 4). El reporte indica qué páginas
+entraron en la muestra.
+
 ## Cómo se calcula
 
 - Emparejamiento 1 a 1: misma página ±1 y similitud de texto ≥ 55 (token set ratio).

@@ -90,3 +90,20 @@ def test_revision_exporta_solo_no_emparejados(tmp_path, manual, auto):
     ws["F2"] = "falso positivo"
     ws.parent.save(path)
     assert ev.leer_revision(path) == {"C004": "falso positivo"}
+
+
+def test_muestra_reproducible_y_en_tramo():
+    a = ev.sortear_paginas(25, 78, 15, semilla=2026)
+    assert a == ev.sortear_paginas(25, 78, 15, semilla=2026)
+    assert len(a) == len(set(a)) == 15 and all(25 <= p <= 78 for p in a) and a == sorted(a)
+
+
+def test_plantilla_con_muestra_rechaza_paginas_fuera(tmp_path):
+    xl = ev.crear_plantilla(tmp_path / "m.xlsx", "x.pdf", 10, muestra=[2, 5], tramo=(1, 10), semilla=1)
+    assert ev.leer_muestra(xl) == [2, 5]
+    df = pd.DataFrame([["ayuda"] * 7,
+                       ["M001", 5, "algo", None, None, None, None],
+                       ["M002", 7, "otro", None, None, None, None]], columns=[c for c, _, _ in ev.COLUMNAS_MANUAL])
+    df.to_excel(tmp_path / "lleno.xlsx", sheet_name="Manual", index=False, startrow=0)
+    with pytest.raises(ValueError, match="M002"):
+        ev.leer_manual(tmp_path / "lleno.xlsx", [2, 5])
