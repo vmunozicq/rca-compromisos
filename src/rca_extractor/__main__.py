@@ -97,7 +97,7 @@ def cmd_excel(args) -> None:
 
 
 def cmd_plantilla(args) -> None:
-    from .evaluacion import crear_plantilla, sortear_paginas
+    from .evaluacion import crear_plantilla, leer_muestra, sortear_paginas
     from .pdf_text import leer_paginas
 
     pdf = Path(args.pdf)
@@ -107,10 +107,11 @@ def cmd_plantilla(args) -> None:
         if not (args.desde and args.hasta):
             sys.exit("--muestra requiere --desde y --hasta (tramo de la RCA con obligaciones)")
         tramo = (args.desde, args.hasta)
-        muestra = sortear_paginas(args.desde, args.hasta, args.muestra, args.semilla)
-        print(f"Páginas sorteadas: {muestra}")
-    print(crear_plantilla(VALIDACION / f"manual_{pdf.stem}.xlsx", pdf.name, n,
-                          muestra=muestra, tramo=tramo, semilla=args.semilla))
+        excluir = leer_muestra(Path(args.excluir)) if args.excluir else []
+        muestra = sortear_paginas(args.desde, args.hasta, args.muestra, args.semilla, excluir)
+        print(f"Páginas sorteadas: {muestra}" + (f" (excluidas {len(excluir)} de {args.excluir})" if excluir else ""))
+    destino = VALIDACION / f"manual_{pdf.stem}{args.sufijo}.xlsx"
+    print(crear_plantilla(destino, pdf.name, n, muestra=muestra, tramo=tramo, semilla=args.semilla))
 
 
 def cmd_evaluar(args) -> None:
@@ -207,6 +208,8 @@ def main(argv=None) -> None:
     p.add_argument("--desde", type=int, help="primera página del tramo con obligaciones")
     p.add_argument("--hasta", type=int, help="última página del tramo con obligaciones")
     p.add_argument("--semilla", type=int, default=2026, help="semilla del sorteo (reproducible)")
+    p.add_argument("--excluir", help="plantilla anterior cuyas páginas sorteadas no se repiten")
+    p.add_argument("--sufijo", default="", help="sufijo del archivo, p. ej. _muestra2")
     p.set_defaults(fn=cmd_plantilla)
     v = sub.add_parser("evaluar")
     v.add_argument("--manual", required=True)

@@ -118,3 +118,26 @@ def test_precision_con_muestra_ignora_automaticos_fuera(tmp_path, manual, auto):
     assert m.precision_estricta == pytest.approx(1.0)
     path = ev.exportar_revision(manual, auto, pares, tmp_path / "rev.xlsx", muestra=[2])
     assert ev.leer_revision(path) == {}
+
+
+def test_dedup_no_fusiona_contingencias_de_riesgos_distintos():
+    from rca_extractor.verificacion import deduplicar
+
+    base = {
+        "titulo": "Desvío a estanque de emergencia", "descripcion": "Desviar el efluente al estanque.",
+        "tipo": "plan_contingencia", "pagina_inicio": 76, "pagina_fin": 76,
+        "cita_textual": "se desviará el efluente al estanque de emergencia", "cita_verificada": True,
+    }
+    r = deduplicar([{**base, "seccion_rca": "Considerando 9.10"}, {**base, "seccion_rca": "Considerando 9.11"}])
+    assert len(r) == 2
+    # Sin sección distinta sí son duplicados.
+    assert len(deduplicar([{**base, "seccion_rca": "Considerando 9.10"}, dict(base, seccion_rca="Considerando 9.10")])) == 1
+
+
+def test_sorteo_excluye_muestra_anterior():
+    from rca_extractor.evaluacion import sortear_paginas
+
+    primera = sortear_paginas(25, 78, 15, 2026)
+    segunda = sortear_paginas(25, 78, 15, 2027, excluir=primera)
+    assert len(segunda) == 15 and not set(primera) & set(segunda)
+    assert segunda == sortear_paginas(25, 78, 15, 2027, excluir=primera)  # reproducible

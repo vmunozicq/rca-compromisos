@@ -21,8 +21,8 @@ from .pdf_text import Pagina
 from .referencia import Unidad
 from .schema import ResultadoRCA
 
-# TODO(Vicente): lista de expresiones de obligación propuesta en docs/modelo.md,
-# pendiente de aprobación. Verbos en futuro y fórmulas de prohibición que la RCA
+# Lista de expresiones de obligación de docs/modelo.md (aprobada por Vicente,
+# 2026-12-16). Verbos en futuro y fórmulas de prohibición que la RCA
 # usa para imponer una acción al titular.
 RE_OBLIGACION = re.compile(
     r"\b("
@@ -34,7 +34,7 @@ RE_OBLIGACION = re.compile(
     r")\b",
     re.I,
 )
-# TODO(Vicente): regla propuesta. Una página se relee si sus frases de obligación
+# Regla aprobada (docs/modelo.md). Una página se relee si sus frases de obligación
 # superan en UMBRAL_EXCESO o más al doble de los compromisos que la citan.
 FRASES_POR_COMPROMISO = 2
 UMBRAL_EXCESO = 3

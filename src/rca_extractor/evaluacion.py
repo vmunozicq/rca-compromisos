@@ -51,14 +51,19 @@ VEREDICTOS = ["válido (omitido en manual)", "falso positivo", "duplicado", "dud
 
 
 # ---------------------------------------------------------------- muestra de páginas
-def sortear_paginas(desde: int, hasta: int, n: int, semilla: int) -> list[int]:
+def sortear_paginas(
+    desde: int, hasta: int, n: int, semilla: int, excluir: list[int] | None = None
+) -> list[int]:
     """Muestra aleatoria simple, sin reemplazo y reproducible, de páginas del
     tramo [desde, hasta]. Se sortea sobre el tramo de la RCA donde están las
     obligaciones (no sobre las páginas que extrajo el modelo), para no sesgar
-    el recall a favor del modelo."""
+    el recall a favor del modelo. `excluir` deja fuera páginas de una muestra
+    anterior, para validar una versión nueva en páginas que no se usaron al
+    diseñarla."""
     if not 1 <= desde <= hasta:
         raise ValueError("Tramo de páginas inválido")
-    universo = list(range(desde, hasta + 1))
+    fuera = set(excluir or [])
+    universo = [p for p in range(desde, hasta + 1) if p not in fuera]
     return sorted(random.Random(semilla).sample(universo, min(n, len(universo))))
 
 

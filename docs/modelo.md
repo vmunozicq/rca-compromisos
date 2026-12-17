@@ -68,7 +68,7 @@ obligación". Mide recall a nivel de ficha, no precisión. Código: `src/rca_ext
 Las fichas con "Forma de control y seguimiento: No aplica" se informan aparte y se excluyen del
 denominador ajustado, porque no imponen una acción fiscalizable.
 
-## Segunda pasada (PROPUESTA, pendiente de aprobación de Vicente)
+## Segunda pasada (aprobada por Vicente, 2026-12-16)
 
 Motivo: en la muestra de Osorno quedaron 6 omisiones reales de 31. Dos estaban en fichas de normativa que
 quedaron sin ningún compromiso (7.3.22 y 7.3.29); cuatro, en páginas con varias medidas en prosa o en tablas
@@ -88,12 +88,12 @@ La relectura aplica el mismo criterio de compromiso de arriba; la lista solo dic
 expresiones y la regla son una heurística: en Osorno marcan 39 de 79 páginas, incluidas las 4 donde
 estaban las omisiones, pero también páginas descriptivas de los considerandos 1 a 4.
 
-3. **Una fila por ficha en contingencias (por decidir).** Hoy, si varias fichas de riesgo repiten la misma
-   medida, se registra una vez, citada donde aparece primero. Eso hizo que 5 compromisos de la muestra se
-   contaran como omitidos por estar citados en otra página. Propuesta: una fila por riesgo, citada en su
-   ficha. Sube el número de filas, pero cada riesgo es fiscalizable por separado.
+3. **Una fila por riesgo en contingencias.** Cada ficha de riesgo del plan de contingencias se registra por
+   separado, citada en su ficha y con su número en `seccion_rca`, aunque repita medidas de otro riesgo
+   (cada riesgo se fiscaliza por separado). La deduplicación no fusiona filas de contingencia de fichas
+   distintas. Antes se agrupaban y 5 compromisos de la muestra quedaron citados en otra página.
 
-Validación de la segunda pasada: una muestra **nueva** de 15 páginas de Osorno, sorteada entre las del tramo
+Validación de la segunda pasada: la segunda pasada se hace y se guarda **antes** de sortear una muestra **nueva** de 15 páginas de Osorno, sorteada entre las del tramo
 25 a 78 que no estaban en la primera muestra, leída a mano antes de ver la salida. Mismo criterio de
 aceptación. Las 15 páginas originales ya no sirven para medir la mejora, porque la regla se diseñó mirándolas.
 

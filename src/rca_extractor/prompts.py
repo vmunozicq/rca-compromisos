@@ -22,7 +22,10 @@ recursos de reclamación).
 Reglas:
 1. Una fila por obligación verificable. Si una medida tiene varias acciones con \
 frecuencias distintas, sepáralas. Si un mismo compromiso aparece descrito en el texto \
-y repetido en una tabla resumen, regístralo una sola vez, en la página más detallada.
+y repetido en una tabla resumen, regístralo una sola vez, en la página más detallada. \
+Excepción: en el plan de contingencias registra cada riesgo (cada ficha) por separado, \
+citado en su propia ficha y con seccion_rca igual al número de esa ficha, aunque repita \
+medidas de otro riesgo.
 2. Sé literal: no inventes frecuencias, responsables ni medios de verificación. Si la \
 RCA no los dice, usa null.
 3. Las páginas vienen marcadas como "=== PÁGINA N ===". pagina_inicio y pagina_fin \

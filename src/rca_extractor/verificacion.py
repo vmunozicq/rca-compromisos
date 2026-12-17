@@ -55,6 +55,15 @@ def _clave(c: dict) -> str:
     return normalizar(f"{c['titulo']} {c['descripcion']}")
 
 
+def _riesgos_distintos(a: dict, b: dict) -> bool:
+    """Dos filas del plan de contingencias de fichas de riesgo distintas no son
+    duplicados aunque repitan la misma medida: docs/modelo.md pide una fila por
+    riesgo (aprobado por Vicente, 2026-12-16)."""
+    tipo = "plan_contingencia"
+    sa, sb = (a.get("seccion_rca") or "").strip(), (b.get("seccion_rca") or "").strip()
+    return a.get("tipo") == tipo and b.get("tipo") == tipo and bool(sa) and bool(sb) and sa != sb
+
+
 def deduplicar(compromisos: list[dict]) -> list[dict]:
     """Quita repetidos que aparecen por el solape entre bloques o por tablas
     resumen. Conserva el que tiene la cita verificada y más campos llenos."""
@@ -71,6 +80,8 @@ def deduplicar(compromisos: list[dict]) -> list[dict]:
         clave = _clave(c)
         repetido = False
         for u in unicos:
+            if _riesgos_distintos(c, u):
+                continue
             cerca = abs(u["pagina_inicio"] - c["pagina_inicio"]) <= 1
             sim = fuzz.token_set_ratio(clave, _clave(u))
             mismas_citas = fuzz.ratio(normalizar(c["cita_textual"]), normalizar(u["cita_textual"])) >= 90
