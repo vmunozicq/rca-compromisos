@@ -4,7 +4,7 @@
 > para seguimiento: qué hacer, cada cuánto, quién y cómo se acredita, con la página y la cita textual que lo respaldan.
 
 [![CI](https://github.com/vmunozicq/rca-compromisos/actions/workflows/ci.yml/badge.svg)](https://github.com/vmunozicq/rca-compromisos/actions/workflows/ci.yml)
-[![Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://NOMBRE-APP.streamlit.app)
+[![Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://rca-compromisos.streamlit.app)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
 
 <!-- TODO(Vicente): grabar docs/demo.gif con la app y descomentar -->
@@ -135,7 +135,7 @@ reproducirlos; cuando se corra, sus resultados quedarán al lado (`<RCA>.json`) 
 
 ## 5. Demo
 
-- App en línea: https://NOMBRE-APP.streamlit.app
+- App en línea: https://rca-compromisos.streamlit.app
 - Elige una RCA en la barra lateral, filtra por componente o fase, abre el detalle de un compromiso para
   ver su cita y descarga la matriz en Excel.
 - **La demo muestra resultados ya calculados** (`data/processed/`): no llama a la API, así que las visitas no gastan créditos.
