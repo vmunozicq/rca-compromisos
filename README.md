@@ -72,13 +72,18 @@ listas (misma página ±1, similitud de texto ≥ 55).
 | Compromisos en la extracción manual (15 páginas) | 31 |
 | Compromisos de la herramienta en esas páginas | 23 |
 | Recall (cobertura) | 61,3 % (19 de 31) |
-| Precisión | 82,6 % estricta (19 de 23); final pendiente de revisar 4 extra <!-- TODO(Vicente): revisión --> |
+| Precisión | 95,7 % (22 de 23: 19 pares + 3 que omití y validé al revisar); 82,6 % sin revisión |
 | Página correcta (pares) | 94,7 % |
+| F1 | 74,7 % |
 | Frecuencia / responsable / medio de verificación correctos (pares) | 36,8 % / 73,7 % / 84,2 % |
 | Tiempo manual | 95 min para 15 páginas (≈ 6 min por página) |
 
 Resultado completo en [`validacion/resultado_RCA_20231000118_Planta_Osorno_sesion.md`](validacion/resultado_RCA_20231000118_Planta_Osorno_sesion.md).
-<!-- TODO(Vicente): lectura de los 12 no encontrados (5 están extraídos pero citados en otra página) -->
+
+De los 12 compromisos manuales que no se emparejaron, 5 sí están en la extracción pero citados desde otra
+página (la herramienta agrupó medidas del plan de contingencias y las citó donde aparecen por primera vez),
+y uno más (M011) corresponde a un extra que en la revisión marqué como duplicado. El protocolo los cuenta
+como no encontrados y así se informan. <!-- TODO(Vicente): confirmar esta lectura -->
 
 Cómo se calcula cada métrica: [`validacion/README.md`](validacion/README.md). Las fórmulas se prueban
 con un caso calculado a mano en [`tests/test_validacion.py`](tests/test_validacion.py).

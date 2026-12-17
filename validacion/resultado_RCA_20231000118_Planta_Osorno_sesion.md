@@ -5,12 +5,12 @@
 | Compromisos en extracción manual | 31 |
 | Compromisos extraídos por el modelo (en la muestra) | 23 |
 | Pares emparejados | 19 |
-| Extra del modelo validados en revisión | 0 |
-| Extra sin revisar | 4 |
+| Extra del modelo validados en revisión | 3 |
+| Extra sin revisar | 0 |
 | Recall (cobertura) | 61.3 % |
-| Precisión | 82.6 % |
+| Precisión | 95.7 % |
 | Precisión estricta (sin revisión) | 82.6 % |
-| F1 | 70.4 % |
+| F1 | 74.7 % |
 | Página correcta (pares) | 94.7 % |
 | Frecuencia correcta (pares) | 36.8 % |
 | Responsable correcto (pares) | 73.7 % |
