@@ -83,7 +83,7 @@ Resultado completo en [`validacion/resultado_RCA_20231000118_Planta_Osorno_sesio
 De los 12 compromisos manuales que no se emparejaron, 5 sí están en la extracción pero citados desde otra
 página (la herramienta agrupó medidas del plan de contingencias y las citó donde aparecen por primera vez),
 y uno más (M011) corresponde a un extra que en la revisión marqué como duplicado. El protocolo los cuenta
-como no encontrados y así se informan. <!-- TODO(Vicente): confirmar esta lectura -->
+como no encontrados y así se informan.
 
 Cómo se calcula cada métrica: [`validacion/README.md`](validacion/README.md). Las fórmulas se prueban
 con un caso calculado a mano en [`tests/test_validacion.py`](tests/test_validacion.py).
@@ -98,7 +98,7 @@ Resultados por RCA:
 
 ### Recall contra las fichas de la propia RCA
 
-Mientras no esté la extracción manual completa, hay una referencia que no escribió Claude: las fichas
+Como segunda referencia, que tampoco escribió Claude, están las fichas
 numeradas que la autoridad pone en los considerandos 6 a 10 de toda RCA (una por PAS, norma aplicable,
 condición, compromiso voluntario y riesgo del plan de contingencias). `python -m rca_extractor referencia`
 las corta con expresiones regulares fijas y marca como cubierta cada ficha que contiene la cita textual
@@ -113,17 +113,17 @@ de al menos un compromiso extraído. Detalle ficha por ficha en
 Las fichas de condiciones, compromisos voluntarios y contingencias quedaron todas cubiertas (50 de 50).
 Lo que falta está en la normativa aplicable, donde la RCA repite la misma medida bajo varias normas
 (por ejemplo, revisión técnica al día para el D.S. 54 y el D.S. 4) y el extractor la anota una vez.
-De las 10 fichas que quedan sin cubrir (5 por RCA), en una revisión preliminar <!-- TODO(Vicente): confirmar --> solo
+De las 10 fichas que quedan sin cubrir (5 por RCA), al revisarlas solo
 una obligación parece omitida de verdad: la planta de tratamiento de aguas servidas de Camanchaca (PAS 138,
 pág. 53, y las fichas del D.S. 594 y el Código Sanitario que la mencionan, pág. 72). Las demás son
 obligaciones genéricas (someterse al SEIA) o compromisos que el extractor agrupó y citó desde la ficha vecina.
 
 Qué **no** mide: precisión, omisiones dentro de una ficha ya cubierta, ni los considerandos 4, 5 y 12 a 18.
 Tampoco es una prueba ciega: la extracción se hizo leyendo el mismo documento ordenado por esas fichas.
-Por eso no reemplaza la validación manual de arriba.
+Por eso complementa la validación manual de arriba, no la reemplaza.
 
 **Citas verificadas.** Cada compromiso trae una cita literal que se busca en la página citada
-(similitud ≥ 85/100): 90 de 93 en Camanchaca y 84 de 84 en MontGras. Eso mide que el extractor no
+(similitud ≥ 85/100): 90 de 93 en Camanchaca, 84 de 84 en MontGras y 66 de 66 en Osorno. Eso mide que el extractor no
 inventa texto, no que no falte nada.
 
 **Cómo se generaron.** Los resultados publicados se extrajeron dentro de una sesión de Claude Code

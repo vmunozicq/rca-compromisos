@@ -1,8 +1,7 @@
 # Modelo (una página)
 
-> **Borrador preparado por Claude Code a partir del plan del portafolio. Vicente debe revisarlo y
-> ajustarlo antes de publicar:** aquí el "modelo" es el criterio de ingeniería ambiental que decide
-> qué es un compromiso, y eso es responsabilidad del autor.
+> Aquí el "modelo" es el criterio de ingeniería ambiental que decide qué es un compromiso. Redactado con
+> Claude Code a partir del plan del portafolio; revisado y aprobado por Vicente Muñoz (2026-12-16).
 
 ## Pregunta de ingeniería
 
@@ -46,15 +45,17 @@ compromiso repetido en el texto y en una tabla resumen se cuenta una vez.
 
 ## Caso de validación
 
-Una de las tres RCA se extrae **a mano** con `validacion/manual_<rca>.xlsx` antes de mirar la salida
+Validación por muestra sobre la RCA de Planta Osorno: se sortean 15 páginas del tramo con obligaciones
+(25 a 78, semilla 2026) y se extraen **a mano** con `validacion/manual_<rca>.xlsx` antes de mirar la salida
 del modelo. Se emparejan manual y automático (misma página ±1, similitud de texto ≥ 55) y se calculan:
 
 - Recall = manuales encontrados / total manual.
-- Precisión = automáticos correctos / total automático. Los automáticos sin pareja se revisan a mano:
-  si son compromisos reales que la extracción manual omitió, cuentan como correctos.
+- Precisión = automáticos correctos / automáticos en las páginas sorteadas (más los emparejados).
+  Los automáticos sin pareja se revisan a mano: si son compromisos reales que la extracción manual
+  omitió, cuentan como correctos.
 - Exactitud por campo (página, frecuencia, responsable, medio de verificación) en los pares.
 
-Criterio de aceptación propuesto (a confirmar por Vicente): recall ≥ 85 % y precisión ≥ 85 %,
+Criterio de aceptación: recall ≥ 85 % y precisión ≥ 85 %,
 página correcta ≥ 95 %. Bajo eso, la herramienta solo sirve como borrador y el README lo dirá así.
 
 ## Validación complementaria: fichas de la propia RCA
@@ -64,9 +65,8 @@ condiciones, compromisos voluntarios, contingencias). Una ficha está cubierta s
 compromiso extraído (umbral 85, el mismo de las citas). Una ficha no cubierta cuya "Forma de cumplimiento"
 es casi idéntica (≥ 88, el umbral de duplicados) a la de una ficha cubierta se cuenta aparte como "misma
 obligación". Mide recall a nivel de ficha, no precisión. Código: `src/rca_extractor/referencia.py`.
-
-TODO(Vicente): confirmar que este criterio es aceptable como validación complementaria y si las fichas
-con "Forma de control y seguimiento: No aplica" deben excluirse del denominador.
+Las fichas con "Forma de control y seguimiento: No aplica" se informan aparte y se excluyen del
+denominador ajustado, porque no imponen una acción fiscalizable.
 
 ## Fuera de alcance
 
