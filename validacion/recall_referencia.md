@@ -6,14 +6,15 @@ Generado con `python -m rca_extractor referencia`. Método y límites en `src/rc
 | --- | --- | --- | --- | --- | --- |
 | RCA_20230100158_Camanchaca | 62 | 46 | 74.2 % | 78.0 % (46/59) | 91.5 % (54/59) |
 | RCA_2159859806_Vina_MontGras | 81 | 70 | 86.4 % | 88.6 % (70/79) | 93.7 % (74/79) |
+| RCA_20231000118_Planta_Osorno | 62 | 44 | 71.0 % | 71.0 % (44/62) | 77.4 % (48/62) |
 
-| Considerando | RCA_20230100158_Camanchaca | RCA_2159859806_Vina_MontGras |
-| --- | --- | --- |
-| 6. Permisos ambientales sectoriales | 6/7 | 6/6 |
-| 7. Normativa aplicable | 23/38 | 31/42 |
-| 8. Condiciones o exigencias | 2/2 | 1/1 |
-| 9. Compromisos ambientales voluntarios | 4/4 | 5/5 |
-| 10. Plan de contingencias | 11/11 | 27/27 |
+| Considerando | RCA_20230100158_Camanchaca | RCA_2159859806_Vina_MontGras | RCA_20231000118_Planta_Osorno |
+| --- | --- | --- | --- |
+| Permisos ambientales sectoriales | 6/7 | 6/6 | 4/4 |
+| Normativa aplicable | 23/38 | 31/42 | 31/44 |
+| Condiciones o exigencias | 2/2 | 1/1 | — |
+| Compromisos ambientales voluntarios | 4/4 | 5/5 | 1/2 |
+| Plan de contingencias | 11/11 | 27/27 | 8/12 |
 
 ## Fichas sin compromiso · RCA_20230100158_Camanchaca
 
@@ -51,3 +52,26 @@ Generado con `python -m rca_extractor referencia`. Método y límites en `src/rc
 | C7-32 | 255 | Norma D.S. N° 484/1991, del Ministerio de Educación, Reglamento Sobre | Misma forma de cumplimiento que C7-31 (cubierta) |
 | C7-33 | 256 | Norma D.F.L. N° 725/1968 Ministerio de Salud. | Misma forma de cumplimiento que C7-34 (cubierta) |
 | C7-40 | 261 | Norma D.S. N°116/2002, del Ministerio de Transportes y Telecomunicaciones. | **Sin cubrir** |
+
+## Fichas sin compromiso · RCA_20231000118_Planta_Osorno
+
+| Ficha | Pág. | Título | Situación |
+| --- | --- | --- | --- |
+| C7-01 | 46 | Norma Ley Nº19.300/1994 (modificada por la Ley 20.417) | **Sin cubrir** |
+| C7-02 | 46 | Norma D.S. N°40 de 2010. Reglamento del SEIA | **Sin cubrir** |
+| C7-03 | 47 | Norma D. S. N°30/2012, del Ministerio del Medio Ambiente. Aprueba Reglamento sob | **Sin cubrir** |
+| C7-20 | 54 | Norma D.S. N°47/2015. Establece Plan de Descontaminación Atmosférica para la | Misma forma de cumplimiento que C7-24 (cubierta) |
+| C7-22 | 55 | Norma D.F.L. N°725/1967. Código Sanitario | Misma forma de cumplimiento que C7-23 (cubierta) |
+| C7-26 | 58 | Norma D.S. N°43/2015. Reglamento de Almacenamiento de Sustancias Peligrosas | **Sin cubrir** |
+| C7-27 | 58 | Norma Chilena N° 382:2013, Mercancías Peligrosas - Clasificación (NCh | Misma forma de cumplimiento que C7-25 (cubierta) |
+| C7-31 | 60 | Norma D.F.L. N°725/1967. Código Sanitario | **Sin cubrir** |
+| C7-32 | 60 | Norma D.F.L. N°725/1967. Código Sanitario | **Sin cubrir** |
+| C7-35 | 62 | Norma D.S. N°1/2013. Aprueba Reglamento del Registro de Emisiones y Transferenci | Misma forma de cumplimiento que C7-19 (cubierta) |
+| C7-39 | 64 | Norma Decreto Exento (MINECON) N°461/1995. Establece los requisitos que deben | **Sin cubrir** |
+| C7-42 | 65 | Norma D.S. N°5/1998. Aprueb a Reglamento de la Ley de Caza | **Sin cubrir** |
+| C7-44 | 66 | Norma D.S. N°484/1991. Reglamento de la Ley N°17288. Sobre Monumentos | **Sin cubrir** |
+| C8-02 | 69 | 8.2. CAV “Monitoreo biota acuática y fauna íctica” | **Sin cubrir** |
+| C9-03 | 72 | 9.3. Desborde de cauces cercanos al Proyecto | **Sin cubrir** |
+| C9-10 | 76 | 9.10. Rotura de estanques y/o tuberías de la Planta de Tratamiento de RILes | **Sin cubrir** |
+| C9-11 | 77 | 9.11. Falla de equipos críticos de la Planta de Tratamiento de RILes | **Sin cubrir** |
+| C9-12 | 77 | 9.12. Rebalse y/o contaminación del efluente a tratar | **Sin cubrir** |

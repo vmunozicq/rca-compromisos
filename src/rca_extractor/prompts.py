@@ -39,3 +39,16 @@ def mensaje_usuario(texto_paginas: str, pagina_desde: int, pagina_hasta: int, to
         "Extrae todos los compromisos de este bloque según las reglas.\n\n"
         f"<rca>\n{texto_paginas}\n</rca>"
     )
+
+
+def mensaje_segunda_pasada(texto_paginas: str, motivos: str, ya_extraidos: str) -> str:
+    """Relectura dirigida de las páginas que marcó `revision.paginas_a_revisar`."""
+    return (
+        "Segunda lectura de páginas de la RCA donde pueden faltar compromisos.\n"
+        f"Motivos por página:\n{motivos}\n\n"
+        "Compromisos ya extraídos de estas páginas (no los repitas):\n"
+        f"{ya_extraidos}\n\n"
+        "Lee cada página frase por frase. Devuelve solo las obligaciones que faltan, con las mismas reglas. "
+        "Si no falta ninguna, devuelve una lista vacía.\n\n"
+        f"<rca>\n{texto_paginas}\n</rca>"
+    )

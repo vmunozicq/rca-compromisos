@@ -160,6 +160,31 @@ def cmd_referencia(args) -> None:
     print(md)
 
 
+def cmd_revisar(args) -> None:
+    """Lista las páginas que una segunda lectura debe revisar: fichas de la
+    RCA sin compromiso y páginas densas en frases de obligación."""
+    from . import referencia as rf
+    from . import revision as rv
+    from .extractor import cargar
+    from .pdf_text import leer_paginas
+
+    for js in map(Path, args.auto):
+        auto = cargar(js)
+        pdf = RAW / auto.metadatos.archivo
+        paginas = leer_paginas(pdf)
+        try:
+            fichas, texto = rf.segmentar(paginas)
+            rf.cubrir(fichas, auto, texto)
+            rf.marcar_misma_obligacion(fichas)
+        except ValueError as e:
+            print(f"{pdf.stem}: sin fichas ({e}); solo se usan las páginas densas.")
+            fichas = []
+        revisar = rv.paginas_a_revisar(paginas, auto, fichas)
+        destino = VALIDACION / f"revisar_{pdf.stem}.md"
+        destino.write_text(rv.reporte_markdown(pdf.stem, revisar, len(paginas)), encoding="utf-8")
+        print(f"{pdf.stem}: {len(revisar)} páginas a releer → {destino.relative_to(RAIZ)}")
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="rca_extractor", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -191,6 +216,9 @@ def main(argv=None) -> None:
     r = sub.add_parser("referencia")
     r.add_argument("auto", nargs="+", help="JSON de data/processed/")
     r.set_defaults(fn=cmd_referencia)
+    rv = sub.add_parser("revisar", help="páginas a releer en una segunda pasada")
+    rv.add_argument("auto", nargs="+", help="resultados JSON en data/processed/")
+    rv.set_defaults(fn=cmd_revisar)
     args = ap.parse_args(argv)
     if args.cmd == "extraer" and not args.pdf and not args.todas:
         ap.error("indica uno o más PDF, o --todas")

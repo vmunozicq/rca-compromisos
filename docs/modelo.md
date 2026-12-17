@@ -68,6 +68,35 @@ obligación". Mide recall a nivel de ficha, no precisión. Código: `src/rca_ext
 Las fichas con "Forma de control y seguimiento: No aplica" se informan aparte y se excluyen del
 denominador ajustado, porque no imponen una acción fiscalizable.
 
+## Segunda pasada (PROPUESTA, pendiente de aprobación de Vicente)
+
+Motivo: en la muestra de Osorno quedaron 6 omisiones reales de 31. Dos estaban en fichas de normativa que
+quedaron sin ningún compromiso (7.3.22 y 7.3.29); cuatro, en páginas con varias medidas en prosa o en tablas
+de medidas preventivas (págs. 39 y 45), donde se tomaron unas y se dejaron otras.
+
+Después de la primera extracción, `python -m rca_extractor revisar` lista las páginas a releer:
+
+1. **Fichas sin cubrir.** Toda ficha de PAS, normativa, condiciones, CAV o contingencias sin compromiso
+   asociado, salvo las de control "No aplica" o con la misma forma de cumplimiento que una ficha cubierta.
+   El tema de cada considerando se reconoce por su primera frase, así sirve para EIA y DIA.
+2. **Páginas densas.** Se cuentan las expresiones de obligación de la página (verbos en futuro: "deberá",
+   "se + verbo en futuro", "contará", "mantendrá", "dispondrá", "realizará", "implementará", "efectuará",
+   "ejecutará", "instalará", "retirará", "informará"; y "prohibido", "no se podrá"). La página se relee si
+   esas expresiones superan en 3 o más al doble de los compromisos que la citan.
+
+La relectura aplica el mismo criterio de compromiso de arriba; la lista solo dice dónde mirar. Las
+expresiones y la regla son una heurística: en Osorno marcan 39 de 79 páginas, incluidas las 4 donde
+estaban las omisiones, pero también páginas descriptivas de los considerandos 1 a 4.
+
+3. **Una fila por ficha en contingencias (por decidir).** Hoy, si varias fichas de riesgo repiten la misma
+   medida, se registra una vez, citada donde aparece primero. Eso hizo que 5 compromisos de la muestra se
+   contaran como omitidos por estar citados en otra página. Propuesta: una fila por riesgo, citada en su
+   ficha. Sube el número de filas, pero cada riesgo es fiscalizable por separado.
+
+Validación de la segunda pasada: una muestra **nueva** de 15 páginas de Osorno, sorteada entre las del tramo
+25 a 78 que no estaban en la primera muestra, leída a mano antes de ver la salida. Mismo criterio de
+aceptación. Las 15 páginas originales ya no sirven para medir la mejora, porque la regla se diseñó mirándolas.
+
 ## Fuera de alcance
 
 - Interpretar si un compromiso se está cumpliendo (eso requiere evidencia del titular).

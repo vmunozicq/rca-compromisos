@@ -20,7 +20,7 @@ from rca_extractor.pdf_text import Pagina
 from rca_extractor.schema import ResultadoRCA
 
 PAG1 = """5. Que, texto previo sin obligaciones.
-6. Que resultan aplicables al Proyecto los siguientes permisos:
+6. Que resultan aplicables al Proyecto los siguientes permisos ambientales sectoriales:
 PAS 138. Permiso para la planta de aguas servidas
 Fase Operación
 La planta de aguas servidas se mantendrá con retiro de lodos por empresa autorizada."""
@@ -39,7 +39,7 @@ Forma de cumplimiento El proyecto se ubica en zona compatible con el uso de suel
 Indicador que acredita su cumplimiento plano
 Forma de control y seguimiento No aplica."""
 
-PAG3 = """8. Que, para ejecutar el Proyecto deben cumplirse las siguientes condiciones:
+PAG3 = """8. Que, para ejecutar el Proyecto deben cumplirse las siguientes condiciones o exigencias:
 8.1. Estación adicional de muestreo
 Incluir una estación de muestreo al norte del emisario en el programa de vigilancia.
 9. Que, el Titular propuso los siguientes compromisos ambientales voluntarios:
@@ -105,5 +105,31 @@ def test_recall_a_mano(paginas, auto):
 
 
 def test_rca_sin_plantilla():
-    with pytest.raises(ValueError, match="considerandos"):
+    with pytest.raises(ValueError, match="normativa aplicable"):
         rf.segmentar([Pagina(1, "Texto sin considerandos numerados.")])
+
+
+def test_dia_con_cav_en_8_y_contingencias_en_9():
+    """En una DIA el tema se reconoce por la frase, no por el número: CAV en el 8,
+    contingencias en el 9 (con "9º", ordinal masculino) y fichas "9.1." sin la
+    fórmula "Riesgo o contingencia"."""
+    texto = """7°. Que, la forma de cumplimiento de la normativa es la siguiente:
+Norma D.S. N° 594/1999
+Forma de cumplimiento Se mantendrán baños químicos.
+8°. Que, el Titular del Proyecto propuso los siguientes compromisos voluntarios:
+8.1. CAV "Monitoreo de aguas"
+Realizar monitoreo semestral.
+9º. Que, las medidas relevantes del Plan de Prevención de Contingencias son las siguientes:
+9.1. Sismos
+Fase del proyecto Construcción y operación
+Acciones o medidas Contar con un procedimiento de evacuación.
+Forma de control Registros de capacitación.
+9.2. Desborde de cauces
+Instalar barreras."""
+    unidades, _ = rf.segmentar([Pagina(1, texto)])
+    assert [(u.id_ref, u.seccion) for u in unidades] == [
+        ("C7-01", "Normativa aplicable"),
+        ("C8-01", "Compromisos ambientales voluntarios"),
+        ("C9-01", "Plan de contingencias"),
+        ("C9-02", "Plan de contingencias"),
+    ]
