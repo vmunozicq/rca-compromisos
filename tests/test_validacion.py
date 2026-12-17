@@ -107,3 +107,14 @@ def test_plantilla_con_muestra_rechaza_paginas_fuera(tmp_path):
     df.to_excel(tmp_path / "lleno.xlsx", sheet_name="Manual", index=False, startrow=0)
     with pytest.raises(ValueError, match="M002"):
         ev.leer_manual(tmp_path / "lleno.xlsx", [2, 5])
+
+
+def test_precision_con_muestra_ignora_automaticos_fuera(tmp_path, manual, auto):
+    """Muestra = página 2. Cuentan los emparejados (C001, C002, C003) y los que
+    tocan la página 2; C004 (pág. 3, sin pareja) queda fuera y no se revisa."""
+    pares = ev.emparejar(manual, auto)
+    m = ev.calcular_metricas(manual, auto, pares, {}, muestra=[2])
+    assert m.n_auto == 3 and m.n_sin_revisar == 0
+    assert m.precision_estricta == pytest.approx(1.0)
+    path = ev.exportar_revision(manual, auto, pares, tmp_path / "rev.xlsx", muestra=[2])
+    assert ev.leer_revision(path) == {}

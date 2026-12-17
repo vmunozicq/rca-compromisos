@@ -206,10 +206,20 @@ def campo_coincide(manual: str | None, auto: str | None) -> bool:
 
 
 # ---------------------------------------------------------------- revisión de no emparejados
-def exportar_revision(manual: pd.DataFrame, auto: ResultadoRCA, pares, destino: Path) -> Path:
-    """Hoja para que la persona juzgue los automáticos sin pareja."""
+def en_muestra(c, muestra: list[int] | None) -> bool:
+    """Sin muestra, todo compromiso cuenta. Con muestra, solo los que tocan
+    alguna página sorteada."""
+    return not muestra or any(c.pagina_inicio <= p <= c.pagina_fin for p in muestra)
+
+
+def exportar_revision(
+    manual: pd.DataFrame, auto: ResultadoRCA, pares, destino: Path, muestra: list[int] | None = None
+) -> Path:
+    """Hoja para que la persona juzgue los automáticos sin pareja (con
+    muestra, solo los de las páginas sorteadas: fuera de ellas no hay lista
+    manual contra la que compararlos)."""
     emparejados = {j for _, j, _ in pares}
-    filas = [c for j, c in enumerate(auto.compromisos) if j not in emparejados]
+    filas = [c for j, c in enumerate(auto.compromisos) if j not in emparejados and en_muestra(c, muestra)]
     wb = Workbook()
     ws = wb.active
     ws.title = "Revision"
@@ -261,12 +271,14 @@ class Metricas:
 def calcular_metricas(
     manual: pd.DataFrame, auto: ResultadoRCA, pares, revision: dict[str, str], muestra: list[int] | None = None
 ) -> Metricas:
-    """Con `muestra`, el recall se estima solo sobre esas páginas (la lista
-    manual cubre solo esas); la precisión sigue siendo sobre todo lo que
-    extrajo el modelo, gracias a la revisión de los no emparejados."""
-    n_m, n_a, n_p = len(manual), len(auto.compromisos), len(pares)
+    """Con `muestra`, recall y precisión se estiman sobre esas páginas: la
+    lista manual cubre solo esas, y los automáticos que cuentan son los que
+    tocan una página sorteada o quedaron emparejados (la pareja admite ±1
+    página). Los automáticos fuera de la muestra no se juzgan."""
     emparejados = {auto.compromisos[j].id for _, j, _ in pares}
-    extra = [c.id for c in auto.compromisos if c.id not in emparejados]
+    considerados = [c for c in auto.compromisos if c.id in emparejados or en_muestra(c, muestra)]
+    n_m, n_a, n_p = len(manual), len(considerados), len(pares)
+    extra = [c.id for c in considerados if c.id not in emparejados]
     validos_extra = sum(1 for i in extra if revision.get(i, "").startswith("válido"))
     sin_revisar = sum(1 for i in extra if i not in revision)
 
@@ -285,7 +297,7 @@ def calcular_metricas(
 
     usados_m = {i for i, _, _ in pares}
     no_encontrados = manual.loc[[i for i in manual.index if i not in usados_m], "id_manual"].tolist()
-    citas = sum(c.cita_verificada for c in auto.compromisos) / n_a if n_a else 0.0
+    citas = sum(c.cita_verificada for c in auto.compromisos) / len(auto.compromisos) if auto.compromisos else 0.0
     return Metricas(
         n_manual=n_m, n_auto=n_a, n_emparejados=n_p, n_validos_extra=validos_extra,
         n_sin_revisar=sin_revisar, recall=round(recall, 3), precision=round(precision, 3),
@@ -299,7 +311,7 @@ def reporte_markdown(m: Metricas, auto: ResultadoRCA) -> str:
     pct = lambda x: f"{100 * x:.1f} %"  # noqa: E731
     filas = [
         ("Compromisos en extracción manual", m.n_manual),
-        ("Compromisos extraídos por el modelo", m.n_auto),
+        ("Compromisos extraídos por el modelo" + (" (en la muestra)" if m.paginas_muestra else ""), m.n_auto),
         ("Pares emparejados", m.n_emparejados),
         ("Extra del modelo validados en revisión", m.n_validos_extra),
         ("Extra sin revisar", m.n_sin_revisar),
@@ -317,7 +329,8 @@ def reporte_markdown(m: Metricas, auto: ResultadoRCA) -> str:
     out += [f"| {a} | {b} |" for a, b in filas]
     if m.paginas_muestra:
         out += ["", f"Recall estimado sobre una muestra de {len(m.paginas_muestra)} páginas sorteadas "
-                f"({', '.join(map(str, m.paginas_muestra))}). La precisión cubre todos los compromisos del modelo."]
+                f"({', '.join(map(str, m.paginas_muestra))}). La precisión cubre los compromisos del modelo en esas "
+                "páginas; las citas verificadas, todos los de la RCA."]
     if m.no_encontrados:
         out += ["", f"Compromisos manuales que el modelo no encontró: {', '.join(m.no_encontrados)}"]
     return "\n".join(out) + "\n"

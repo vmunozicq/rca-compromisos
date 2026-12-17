@@ -1,0 +1,49 @@
+{
+  "n_manual": 31,
+  "n_auto": 23,
+  "n_emparejados": 19,
+  "n_validos_extra": 0,
+  "n_sin_revisar": 4,
+  "recall": 0.613,
+  "precision": 0.826,
+  "precision_estricta": 0.826,
+  "f1": 0.704,
+  "exactitud_campos": {
+    "pagina": 0.947,
+    "frecuencia": 0.368,
+    "responsable": 0.737,
+    "medio_verificacion": 0.842
+  },
+  "citas_verificadas": 1.0,
+  "no_encontrados": [
+    "M001",
+    "M002",
+    "M005",
+    "M008",
+    "M011",
+    "M015",
+    "M018",
+    "M022",
+    "M028",
+    "M029",
+    "M030",
+    "M031"
+  ],
+  "paginas_muestra": [
+    31,
+    32,
+    39,
+    45,
+    51,
+    56,
+    57,
+    60,
+    61,
+    62,
+    63,
+    64,
+    66,
+    69,
+    76
+  ]
+}

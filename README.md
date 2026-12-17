@@ -62,19 +62,23 @@ de página o parafrasear, y aquí eso no pasa en silencio.
 
 ## 4. Validación
 
-<!-- TODO: completar con validacion/resultado_<RCA>.md cuando esté la extracción manual. No inventar cifras. -->
-
-Una RCA se extrajo a mano (sin mirar la salida del modelo) con la plantilla de [`validacion/`](validacion/README.md),
-y se comparó con la extracción automática.
+Validación por muestra: sobre la RCA de Planta Osorno (79 páginas) se sortearon 15 páginas del tramo con
+obligaciones (25 a 78, semilla 2026). Las leí completas y anoté cada compromiso **antes** de ver la salida
+de la herramienta, con la plantilla de [`validacion/`](validacion/README.md). Después se emparejaron ambas
+listas (misma página ±1, similitud de texto ≥ 55).
 
 | Métrica | Resultado |
 | --- | --- |
-| Compromisos en la extracción manual | _pendiente_ |
-| Recall (cobertura) | _pendiente_ |
-| Precisión | _pendiente_ |
-| Página correcta | _pendiente_ |
-| Frecuencia / responsable / medio de verificación correctos | _pendiente_ |
-| Tiempo manual vs. automático | _pendiente_ |
+| Compromisos en la extracción manual (15 páginas) | 31 |
+| Compromisos de la herramienta en esas páginas | 23 |
+| Recall (cobertura) | 61,3 % (19 de 31) |
+| Precisión | 82,6 % estricta (19 de 23); final pendiente de revisar 4 extra <!-- TODO(Vicente): revisión --> |
+| Página correcta (pares) | 94,7 % |
+| Frecuencia / responsable / medio de verificación correctos (pares) | 36,8 % / 73,7 % / 84,2 % |
+| Tiempo manual | 95 min para 15 páginas (≈ 6 min por página) |
+
+Resultado completo en [`validacion/resultado_RCA_20231000118_Planta_Osorno_sesion.md`](validacion/resultado_RCA_20231000118_Planta_Osorno_sesion.md).
+<!-- TODO(Vicente): lectura de los 12 no encontrados (5 están extraídos pero citados en otra página) -->
 
 Cómo se calcula cada métrica: [`validacion/README.md`](validacion/README.md). Las fórmulas se prueban
 con un caso calculado a mano en [`tests/test_validacion.py`](tests/test_validacion.py).
@@ -85,7 +89,7 @@ Resultados por RCA:
 | --- | --- | --- | --- | --- | --- |
 | Camanchaca, harina y aceite de pescado (20230100158) | 110 | Sesión Claude Code | 93 | 90 (97 %) | 91 % |
 | Viña MontGras, bodega y planta de RILes (exp. 2159859806) | 300 | Sesión Claude Code | 84 | 84 (100 %) | 75 % |
-| Planta Osorno, Envases Impresos (20231000118) | 79 | _pendiente_ | | | |
+| Planta Osorno, Envases Impresos (20231000118) | 79 | Sesión Claude Code (a ciegas, antes de la lectura manual) | 66 | 66 (100 %) | 76 % |
 
 ### Recall contra las fichas de la propia RCA
 

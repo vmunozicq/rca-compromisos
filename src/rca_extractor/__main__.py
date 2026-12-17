@@ -123,7 +123,7 @@ def cmd_evaluar(args) -> None:
     pares = ev.emparejar(manual, auto)
     rev_path = Path(args.revision) if args.revision else VALIDACION / f"revision_{Path(args.auto).stem}.xlsx"
     if not rev_path.exists():
-        ev.exportar_revision(manual, auto, pares, rev_path)
+        ev.exportar_revision(manual, auto, pares, rev_path, muestra)
         print(f"Creada hoja de revisión de no emparejados: {rev_path}")
         print("Marca el veredicto de cada fila y vuelve a correr este comando para la precisión final.")
     revision = ev.leer_revision(rev_path)
