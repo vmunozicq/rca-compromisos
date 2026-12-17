@@ -25,7 +25,10 @@ operación, y que la SMA usa como base de fiscalización.
 2. Planes de seguimiento de variables ambientales (parámetro, frecuencia, punto, método).
 3. Condiciones o exigencias que agrega la Comisión de Evaluación.
 4. Compromisos ambientales voluntarios.
-5. PAS con exigencias concretas.
+5. PAS con exigencias concretas, **incluidas las condiciones descritas en su contenido técnico** (capacidad,
+   ubicación o forma de almacenamiento, recirculación, destino de residuos), aunque estén redactadas como
+   descripción ("serán almacenados en un estanque de 2 m³"). Decisión de Vicente, 2026-12-17: lo que el PAS
+   aprueba obliga al titular y la SMA lo fiscaliza.
 6. Normativa aplicable **solo** si la RCA dice cómo se cumplirá (no la lista de normas).
 7. Planes de contingencia con acciones concretas y obligaciones de informar a la SMA.
 
@@ -81,7 +84,8 @@ Después de la primera extracción, `python -m rca_extractor revisar` lista las 
    El tema de cada considerando se reconoce por su primera frase, así sirve para EIA y DIA.
 2. **Páginas densas.** Se cuentan las expresiones de obligación de la página (verbos en futuro: "deberá",
    "se + verbo en futuro", "contará", "mantendrá", "dispondrá", "realizará", "implementará", "efectuará",
-   "ejecutará", "instalará", "retirará", "informará"; y "prohibido", "no se podrá"). La página se relee si
+   "ejecutará", "instalará", "retirará", "informará"; pasiva y presente de forma: "será(n) + participio",
+   "es/son + participio" y "se + verbo en presente" dentro de las fichas de PAS; y "prohibido", "no se podrá"). La página se relee si
    esas expresiones superan en 3 o más al doble de los compromisos que la citan.
 
 La relectura aplica el mismo criterio de compromiso de arriba; la lista solo dice dónde mirar. Las

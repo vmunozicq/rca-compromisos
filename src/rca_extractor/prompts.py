@@ -8,7 +8,9 @@ Qué cuenta como compromiso:
 - Planes de seguimiento de variables ambientales (monitoreos, parámetros, frecuencias).
 - Condiciones o exigencias que impone la Comisión de Evaluación o el SEA.
 - Compromisos ambientales voluntarios.
-- Permisos ambientales sectoriales (PAS) con exigencias concretas.
+- Permisos ambientales sectoriales (PAS) con exigencias concretas, incluidas las condiciones \
+descritas en su contenido técnico (capacidad, ubicación o forma de almacenamiento, \
+recirculación, destino de residuos) aunque estén redactadas como descripción.
 - Obligaciones de normativa aplicable SOLO cuando la RCA describe una forma concreta \
 de cumplirla (p. ej. "humectará caminos 3 veces al día"), no la mera lista de normas.
 - Planes de prevención de contingencias y emergencias con acciones concretas.

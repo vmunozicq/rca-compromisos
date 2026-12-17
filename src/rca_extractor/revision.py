@@ -29,6 +29,8 @@ RE_OBLIGACION = re.compile(
     r"deber[aá]n?"
     r"|se\s+\w+(?:ar|er|ir)[aá]n?"
     r"|(?:contar|mantendr|dispondr|realizar|implementar|efectuar|ejecutar|instalar|retirar|informar)[aá]n?"
+    r"|ser[aá]n?\s+\w+(?:ad|id)[oa]s?"
+    r"|(?:es|son)\s+(?:\w+mente\s+)?\w+(?:ad|id)[oa]s?"
     r"|prohibid[oa]s?"
     r"|no\s+se\s+podr[aá]n?"
     r")\b",
