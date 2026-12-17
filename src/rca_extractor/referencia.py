@@ -37,24 +37,40 @@ from .pdf_text import Pagina
 from .schema import ResultadoRCA
 from .verificacion import UMBRAL_CITA, UMBRAL_DUPLICADO, normalizar
 
-# Inicio de cada considerando ("6. Que", "6°. Que", "10° Que"…).
-RE_CONSIDERANDO = re.compile(r"^(?P<n>6|7|8|9|10|11)\s*°?\s*\.?\s+Que\b", re.M)
+# Inicio de cada considerando ("6. Que", "6°. Que", "9º. Que", "10° Que"…).
+RE_CONSIDERANDO = re.compile(r"^(?P<n>[5-9]|1[0-4])\s*[°º]?\s*\.?\s+Que\b", re.M)
 
-# Inicio de cada ficha dentro del considerando. Se aceptan las dos
-# plantillas que aparecen en las RCA del repositorio.
+# El tema de cada considerando se reconoce por su primera frase y no por su
+# número, porque cambia entre EIA y DIA (en una DIA los compromisos
+# voluntarios pueden ser el considerando 8 y las contingencias el 9).
+TEMAS = {
+    "pas": re.compile(r"permisos ambientales sectoriales", re.I),
+    "normativa": re.compile(r"normativa", re.I),
+    "condiciones": re.compile(r"condiciones o exigencias", re.I),
+    "cav": re.compile(r"compromisos?\s+(ambientales\s+)?voluntarios|propuso los siguientes compromisos", re.I),
+    "contingencias": re.compile(r"contingencia", re.I),
+}
+LARGO_ENCABEZADO = 300  # caracteres de la primera frase en que se busca el tema
+
+# Inicio de cada ficha según el tema. Para cada tema se prueban los patrones
+# en orden y se usa el primero que encuentra fichas: así conviven las
+# plantillas de las RCA del repositorio.
 RE_FICHA = {
-    6: re.compile(r"^(PAS \d{3}\.|6\.\d+\.\d+\.?\s+Permiso)", re.M),
-    7: re.compile(r"^Norma(:|\s)", re.M),
-    8: re.compile(r"^(8\.\d+\.\s+\S|Tabla 8\.\d+\.)", re.M),
-    9: re.compile(r"^(CAV \d+\.|9\.\d+\.\s+Compromiso)", re.M),
-    10: re.compile(r"^(\d+\.\d+\.\d+\.\s+)?Riesgo o contingencia\b", re.M),
+    "pas": [re.compile(r"^(PAS \d{3}\.|\d+\.\d+(\.\d+)?\.?\s+Permiso\s+(para|de)\b)", re.M)],
+    "normativa": [re.compile(r"^Norma(:|\s)", re.M)],
+    "condiciones": [re.compile(r"^(\d+\.\d+\.\s+\S|Tabla \d+\.\d+\.)", re.M)],
+    "cav": [re.compile(r"^(CAV \d+\.|\d+\.\d+\.\s+(Compromiso|CAV)\b)", re.M)],
+    "contingencias": [
+        re.compile(r"^(\d+\.\d+\.\d+\.\s+)?Riesgo o contingencia\b", re.M),
+        re.compile(r"^\d+\.\d+\.\s+\S", re.M),
+    ],
 }
 NOMBRE = {
-    6: "Permisos ambientales sectoriales",
-    7: "Normativa aplicable",
-    8: "Condiciones o exigencias",
-    9: "Compromisos ambientales voluntarios",
-    10: "Plan de contingencias",
+    "pas": "Permisos ambientales sectoriales",
+    "normativa": "Normativa aplicable",
+    "condiciones": "Condiciones o exigencias",
+    "cav": "Compromisos ambientales voluntarios",
+    "contingencias": "Plan de contingencias",
 }
 RE_CONTROL_NO_APLICA = re.compile(r"Forma de control y seguimiento\s*No aplica", re.I)
 RE_FORMA_CUMPLIMIENTO = re.compile(r"Forma de cumplimiento(.*?)(Indicador que acredit|$)", re.S)
@@ -109,26 +125,33 @@ def _forma_cumplimiento(cuerpo: str) -> str:
 
 
 def segmentar(paginas: list[Pagina]) -> tuple[list[Unidad], str]:
-    """Corta los considerandos 6 a 10 en fichas, en el orden del documento.
+    """Corta en fichas los considerandos de PAS, normativa, condiciones, CAV y contingencias, en el orden del documento.
     Devuelve las fichas y el texto completo sobre el que se definieron."""
     texto, offsets = _texto_con_offsets(paginas)
     marcas = [(m.start(), int(m.group("n"))) for m in RE_CONSIDERANDO.finditer(texto)]
-    # Me quedo con la primera aparición de cada considerando, en orden creciente.
-    limites: dict[int, int] = {}
+    # Primera aparición de cada número, en orden creciente de número y posición.
+    limites: list[tuple[int, int]] = []
     for pos, n in marcas:
-        if n not in limites and all(pos > p for p in limites.values()):
-            limites[n] = pos
-    faltan = [n for n in NOMBRE if n not in limites]
-    if faltan:
-        raise ValueError(f"No se encontraron los considerandos {faltan}; la RCA no sigue la plantilla esperada.")
-    fin_doc = limites.get(11, len(texto))
+        if not limites or (n > limites[-1][1] and pos > limites[-1][0]):
+            limites.append((pos, n))
+    tramos: list[tuple[int, int, int, str]] = []  # (inicio, fin, número, tema)
+    for k, (ini, n) in enumerate(limites):
+        fin = limites[k + 1][0] if k + 1 < len(limites) else len(texto)
+        encabezado = texto[ini:min(fin, ini + LARGO_ENCABEZADO)]
+        tema = next((t for t, rx in TEMAS.items() if rx.search(encabezado)), None)
+        if tema and all(t != tema for *_, t in tramos):
+            tramos.append((ini, fin, n, tema))
+    if not any(t == "normativa" for *_, t in tramos):
+        raise ValueError("No se encontró el considerando de normativa aplicable; la RCA no sigue la plantilla esperada.")
 
     unidades: list[Unidad] = []
-    for n in sorted(NOMBRE):
-        ini = limites[n]
-        fin = limites.get(n + 1, fin_doc)
+    for ini, fin, n, tema in tramos:
         bloque = texto[ini:fin]
-        starts = [m.start() for m in RE_FICHA[n].finditer(bloque)]
+        starts: list[int] = []
+        for rx in RE_FICHA[tema]:
+            starts = [m.start() for m in rx.finditer(bloque)]
+            if starts:
+                break
         # Encabezados repetidos en líneas consecutivas (p. ej. "6.1.1 …" dos veces) cuentan una vez.
         # Mismo número de ficha repetido ("6.1.3" y luego "6.1.3.") también.
         filtrados: list[int] = []
@@ -148,7 +171,7 @@ def segmentar(paginas: list[Pagina]) -> tuple[list[Unidad], str]:
                 Unidad(
                     id_ref=f"C{n}-{k + 1:02d}",
                     considerando=n,
-                    seccion=NOMBRE[n],
+                    seccion=NOMBRE[tema],
                     titulo=titulo[:120],
                     pagina_inicio=_pagina_de(ini + s, offsets),
                     pagina_fin=_pagina_de(ini + e - 1, offsets),
@@ -190,7 +213,7 @@ def cubrir(unidades: list[Unidad], auto: ResultadoRCA, texto: str) -> list[Unida
 
 
 def marcar_misma_obligacion(unidades: list[Unidad]) -> list[Unidad]:
-    """Para cada ficha no cubierta del considerando 7, busca una ficha
+    """Para cada ficha no cubierta, busca una ficha
     cubierta cuya "Forma de cumplimiento" sea prácticamente el mismo texto
     (similitud ≥ `UMBRAL_DUPLICADO`). Pasa cuando la RCA repite la misma
     medida bajo varias normas (p. ej. revisión técnica para D.S. 54 y D.S. 4):
@@ -231,9 +254,10 @@ def resumir(unidades: list[Unidad], archivo: str) -> ResumenRecall:
 
     con = [u for u in unidades if not u.control_no_aplica]
     por = {}
-    for n in sorted(NOMBRE):
-        us = [u for u in unidades if u.considerando == n]
-        por[f"{n}. {NOMBRE[n]}"] = (sum(u.cubierta for u in us), len(us))
+    for nombre in NOMBRE.values():
+        us = [u for u in unidades if u.seccion == nombre]
+        if us:
+            por[nombre] = (sum(u.cubierta for u in us), len(us))
     cub = sum(u.cubierta for u in unidades)
     cub_con = sum(u.cubierta for u in con)
     misma = sum(1 for u in con if not u.cubierta and u.misma_obligacion_que)
@@ -296,8 +320,12 @@ def reporte_markdown(resumenes: list[ResumenRecall], unidades: dict[str, list[Un
         )
     out += ["", "| Considerando | " + " | ".join(s.archivo for s in resumenes) + " |",
             "| --- |" + " --- |" * len(resumenes)]
-    for clave in resumenes[0].por_considerando:
-        celdas = [f"{s.por_considerando[clave][0]}/{s.por_considerando[clave][1]}" for s in resumenes]
+    claves = [n for n in NOMBRE.values() if any(n in s.por_considerando for s in resumenes)]
+    for clave in claves:
+        celdas = [
+            f"{s.por_considerando[clave][0]}/{s.por_considerando[clave][1]}" if clave in s.por_considerando else "—"
+            for s in resumenes
+        ]
         out.append(f"| {clave} | " + " | ".join(celdas) + " |")
     for archivo, us in (unidades or {}).items():
         faltan = [u for u in us if not u.cubierta]

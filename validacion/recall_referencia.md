@@ -4,31 +4,43 @@ Generado con `python -m rca_extractor referencia`. Método y límites en `src/rc
 
 | RCA | Fichas | Cubiertas | Recall bruto | Sin fichas "control: No aplica" | + misma obligación ya extraída en otra ficha |
 | --- | --- | --- | --- | --- | --- |
-| RCA_20230100158_Camanchaca | 62 | 46 | 74.2 % | 78.0 % (46/59) | 91.5 % (54/59) |
+| RCA_20231000118_Planta_Osorno | 62 | 53 | 85.5 % | 85.5 % (53/62) | 90.3 % (56/62) |
+| RCA_20230100158_Camanchaca | 62 | 49 | 79.0 % | 83.1 % (49/59) | 98.3 % (58/59) |
 | RCA_2159859806_Vina_MontGras | 81 | 70 | 86.4 % | 88.6 % (70/79) | 93.7 % (74/79) |
 
-| Considerando | RCA_20230100158_Camanchaca | RCA_2159859806_Vina_MontGras |
-| --- | --- | --- |
-| 6. Permisos ambientales sectoriales | 6/7 | 6/6 |
-| 7. Normativa aplicable | 23/38 | 31/42 |
-| 8. Condiciones o exigencias | 2/2 | 1/1 |
-| 9. Compromisos ambientales voluntarios | 4/4 | 5/5 |
-| 10. Plan de contingencias | 11/11 | 27/27 |
+| Considerando | RCA_20231000118_Planta_Osorno | RCA_20230100158_Camanchaca | RCA_2159859806_Vina_MontGras |
+| --- | --- | --- | --- |
+| Permisos ambientales sectoriales | 4/4 | 7/7 | 6/6 |
+| Normativa aplicable | 35/44 | 25/38 | 31/42 |
+| Condiciones o exigencias | — | 2/2 | 1/1 |
+| Compromisos ambientales voluntarios | 2/2 | 4/4 | 5/5 |
+| Plan de contingencias | 12/12 | 11/11 | 27/27 |
+
+## Fichas sin compromiso · RCA_20231000118_Planta_Osorno
+
+| Ficha | Pág. | Título | Situación |
+| --- | --- | --- | --- |
+| C7-01 | 46 | Norma Ley Nº19.300/1994 (modificada por la Ley 20.417) | **Sin cubrir** |
+| C7-02 | 46 | Norma D.S. N°40 de 2010. Reglamento del SEIA | **Sin cubrir** |
+| C7-03 | 47 | Norma D. S. N°30/2012, del Ministerio del Medio Ambiente. Aprueba Reglamento sob | **Sin cubrir** |
+| C7-20 | 54 | Norma D.S. N°47/2015. Establece Plan de Descontaminación Atmosférica para la | Misma forma de cumplimiento que C7-24 (cubierta) |
+| C7-22 | 55 | Norma D.F.L. N°725/1967. Código Sanitario | Misma forma de cumplimiento que C7-23 (cubierta) |
+| C7-26 | 58 | Norma D.S. N°43/2015. Reglamento de Almacenamiento de Sustancias Peligrosas | **Sin cubrir** |
+| C7-31 | 60 | Norma D.F.L. N°725/1967. Código Sanitario | **Sin cubrir** |
+| C7-35 | 62 | Norma D.S. N°1/2013. Aprueba Reglamento del Registro de Emisiones y Transferenci | Misma forma de cumplimiento que C7-19 (cubierta) |
+| C7-44 | 66 | Norma D.S. N°484/1991. Reglamento de la Ley N°17288. Sobre Monumentos | **Sin cubrir** |
 
 ## Fichas sin compromiso · RCA_20230100158_Camanchaca
 
 | Ficha | Pág. | Título | Situación |
 | --- | --- | --- | --- |
-| C6-04 | 53 | PAS 138. Permiso para la construcción, reparación, modificación y ampliación de  | **Sin cubrir** |
 | C7-01 | 62 | Norma: D.S. N° 233/1981 MINVU. Plan Regulador Comunal de | Forma de control: No aplica |
 | C7-04 | 65 | Norma: D.S. N° 47/92 MINVU. Ordenanza General de la Ley | Misma forma de cumplimiento que C7-02 (cubierta) |
 | C7-05 | 65 | Norma: D.S. N° 55/94 MTT. Establece Normas de emisión | Misma forma de cumplimiento que C7-06 (cubierta) |
 | C7-07 | 66 | Norma: D.S. N° 4/94 MTT. Establece Normas de emisión de | Misma forma de cumplimiento que C7-06 (cubierta) |
 | C7-10 | 67 | Norma: D.S. Nº 158/80 MOP. Fija el Peso Máximo de los | Misma forma de cumplimiento que C7-11 (cubierta) |
-| C7-16 | 71 | Norma: D.S. N° 594/99 MINSAL. Reglamento sobre condiciones | Misma forma de cumplimiento que C7-14 (cubierta) |
-| C7-17 | 72 | Norma: D.S. N° 594/99 MINSAL. Reglamento sobre condiciones | **Sin cubrir** |
-| C7-18 | 72 | Norma: DFL. N° 725/67, MINSAL. Código Sanitario | **Sin cubrir** |
-| C7-21 | 75 | Norma D.S. N° 594/99 MINSAL. Reglamento sobre condiciones | **Sin cubrir** |
+| C7-17 | 72 | Norma: D.S. N° 594/99 MINSAL. Reglamento sobre condiciones | Misma forma de cumplimiento que C7-16 (cubierta) |
+| C7-18 | 72 | Norma: DFL. N° 725/67, MINSAL. Código Sanitario | Misma forma de cumplimiento que C7-16 (cubierta) |
 | C7-22 | 76 | Norma: D.S. N° 594/99 MINSAL. Reglamento sobre condiciones | **Sin cubrir** |
 | C7-23 | 76 | Norma: DFL N° 725/67 MINSAL. Código Sanitario | Misma forma de cumplimiento que C7-20 (cubierta) |
 | C7-29 | 79 | Norma: D.S. 430/1991 MINECON. Fija el texto refundido, | Misma forma de cumplimiento que C7-30 (cubierta) |

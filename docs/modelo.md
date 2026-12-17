@@ -25,7 +25,10 @@ operación, y que la SMA usa como base de fiscalización.
 2. Planes de seguimiento de variables ambientales (parámetro, frecuencia, punto, método).
 3. Condiciones o exigencias que agrega la Comisión de Evaluación.
 4. Compromisos ambientales voluntarios.
-5. PAS con exigencias concretas.
+5. PAS con exigencias concretas, **incluidas las condiciones descritas en su contenido técnico** (capacidad,
+   ubicación o forma de almacenamiento, recirculación, destino de residuos), aunque estén redactadas como
+   descripción ("serán almacenados en un estanque de 2 m³"). Decisión de Vicente, 2026-12-17: lo que el PAS
+   aprueba obliga al titular y la SMA lo fiscaliza.
 6. Normativa aplicable **solo** si la RCA dice cómo se cumplirá (no la lista de normas).
 7. Planes de contingencia con acciones concretas y obligaciones de informar a la SMA.
 
@@ -67,6 +70,42 @@ es casi idéntica (≥ 88, el umbral de duplicados) a la de una ficha cubierta s
 obligación". Mide recall a nivel de ficha, no precisión. Código: `src/rca_extractor/referencia.py`.
 Las fichas con "Forma de control y seguimiento: No aplica" se informan aparte y se excluyen del
 denominador ajustado, porque no imponen una acción fiscalizable.
+
+## Segunda pasada (aprobada por Vicente, 2026-12-16)
+
+Motivo: en la muestra de Osorno quedaron 6 omisiones reales de 31. Dos estaban en fichas de normativa que
+quedaron sin ningún compromiso (7.3.22 y 7.3.29); cuatro, en páginas con varias medidas en prosa o en tablas
+de medidas preventivas (págs. 39 y 45), donde se tomaron unas y se dejaron otras.
+
+Después de la primera extracción, `python -m rca_extractor revisar` lista las páginas a releer:
+
+1. **Fichas sin cubrir.** Toda ficha de PAS, normativa, condiciones, CAV o contingencias sin compromiso
+   asociado, salvo las de control "No aplica" o con la misma forma de cumplimiento que una ficha cubierta.
+   El tema de cada considerando se reconoce por su primera frase, así sirve para EIA y DIA.
+2. **Páginas densas.** Se cuentan las expresiones de obligación de la página (verbos en futuro: "deberá",
+   "se + verbo en futuro", "contará", "mantendrá", "dispondrá", "realizará", "implementará", "efectuará",
+   "ejecutará", "instalará", "retirará", "informará"; pasiva y presente de forma: "será(n) + participio",
+   "es/son + participio" y "se + verbo en presente" dentro de las fichas de PAS; y "prohibido", "no se podrá"). La página se relee si
+   esas expresiones superan en 3 o más al doble de los compromisos que la citan.
+
+La relectura aplica el mismo criterio de compromiso de arriba; la lista solo dice dónde mirar. Las
+expresiones y la regla son una heurística: en Osorno marcan 39 de 79 páginas, incluidas las 4 donde
+estaban las omisiones, pero también páginas descriptivas de los considerandos 1 a 4.
+
+3. **Una fila por riesgo en contingencias.** Cada ficha de riesgo del plan de contingencias se registra por
+   separado, citada en su ficha y con su número en `seccion_rca`, aunque repita medidas de otro riesgo
+   (cada riesgo se fiscaliza por separado). La deduplicación no fusiona filas de contingencia de fichas
+   distintas. Antes se agrupaban y 5 compromisos de la muestra quedaron citados en otra página.
+
+Validación de la segunda pasada: la segunda pasada se hace y se guarda **antes** de sortear una muestra **nueva** de 15 páginas de Osorno, sorteada entre las del tramo
+25 a 78 que no estaban en la primera muestra, leída a mano antes de ver la salida. Mismo criterio de
+aceptación. Las 15 páginas originales ya no sirven para medir la mejora, porque la regla se diseñó mirándolas.
+
+Resultado (muestra 2, semilla 2027, leída a mano por un colega: 23 compromisos): v2 recall 78,3 %,
+precisión 86,4 %, página correcta 88,9 %. No cumple el criterio de aceptación en recall ni en página;
+la herramienta sigue siendo un borrador con revisión humana. Las 5 omisiones de v2 eran condiciones
+descritas en PAS; tras la decisión de contarlas (criterio 5), v3 las encuentra, pero eso se midió en
+la misma muestra y no es independiente: medir v3 requiere una muestra nueva (idealmente de otra RCA).
 
 ## Fuera de alcance
 

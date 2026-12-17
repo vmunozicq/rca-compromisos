@@ -5,7 +5,7 @@
     "paginas": 110,
     "modelo": "claude-opus-5-5 (sesión Claude Code)",
     "metodo": "sesion_claude_code",
-    "fecha_extraccion": "2026-11-25T22:40:32+00:00",
+    "fecha_extraccion": "2026-12-17T03:24:37+00:00",
     "fuente_url": "https://seia.sea.gob.cl/archivos/2023/12/15/Camanchaca_SA._RCA_20230100158__14.12.2023__firmaDPR.pdf",
     "proyecto": "Optimización Operacional Planta elaboradora de Harina y Aceite de Pescado (Camanchaca S.A.)",
     "numero_rca": "20230100158",
@@ -289,6 +289,27 @@
       "pagina_cita_encontrada": 53
     },
     {
+      "titulo": "Planta modular de tratamiento de aguas servidas (PAS 138)",
+      "descripcion": "Recolectar las aguas servidas de servicios higiénicos, duchas y casino con tuberías y colectores de PVC sanitario hasta la planta modular de tratamiento de aguas servidas (caudal promedio 25 m³/día, máximo 35 m³/día).",
+      "tipo": "permiso_sectorial",
+      "componente": "efluentes_riles",
+      "fase": "operacion",
+      "frecuencia": null,
+      "plazo": null,
+      "responsable": null,
+      "medio_verificacion": null,
+      "indicador_cumplimiento": null,
+      "normativa_asociada": null,
+      "seccion_rca": "Considerando 6.2, PAS 138",
+      "pagina_inicio": 54,
+      "pagina_fin": 54,
+      "cita_textual": "La recolección de las aguas servidas se realizará utilizando tuberías y colectores de PVC sanitario desde los puntos de generación hasta la planta de tratamiento de aguas servidas.",
+      "id": "C014",
+      "cita_verificada": true,
+      "similitud_cita": 100.0,
+      "pagina_cita_encontrada": 54
+    },
+    {
       "titulo": "Valorización o disposición autorizada de lodos de la planta de RILes",
       "descripcion": "Usar los lodos del tratamiento de RILes como materia prima; si la planta no opera o no cumplen calidad, enviarlos a disposición final autorizada.",
       "tipo": "permiso_sectorial",
@@ -304,7 +325,7 @@
       "pagina_inicio": 56,
       "pagina_fin": 56,
       "cita_textual": "En el caso que la planta de harina no esté operando o los lodos no cumplan los estándares de calidad del producto comercial final, serán derivados a un sitio de disposición final ambientalmente autorizado",
-      "id": "C014",
+      "id": "C015",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 56
@@ -325,7 +346,7 @@
       "pagina_inicio": 57,
       "pagina_fin": 57,
       "cita_textual": "Camanchaca S.A. solicitará a la Superintendencia del Medio Ambiente (SMA), la actualización del Programa de Monitoreo, de acuerdo con lo indicado en la R.E. Nº 1175/2016 de la SMA",
-      "id": "C015",
+      "id": "C016",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 57
@@ -346,7 +367,7 @@
       "pagina_inicio": 57,
       "pagina_fin": 57,
       "cita_textual": "Los informes de monitoreos de autocontrol continuarán siendo remitidos al sistema de Fiscalización de Normas de Emisión Residuos Industriales Líquidos (Sistema de RILes)",
-      "id": "C016",
+      "id": "C017",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 57
@@ -367,7 +388,7 @@
       "pagina_inicio": 58,
       "pagina_fin": 59,
       "cita_textual": "La bodega contará con un extractor mecánico eólico de 24\" instalado en la parte superior de la bodega de residuos no peligrosos",
-      "id": "C017",
+      "id": "C018",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 58
@@ -388,7 +409,7 @@
       "pagina_inicio": 59,
       "pagina_fin": 59,
       "cita_textual": "Todos los residuos serán enviados a un sitio autorizado para su disposición final",
-      "id": "C018",
+      "id": "C019",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 59
@@ -409,7 +430,7 @@
       "pagina_inicio": 60,
       "pagina_fin": 60,
       "cita_textual": "La zona RESPEL consolidada contará con muretes de protección en caso de derrames",
-      "id": "C019",
+      "id": "C020",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 60
@@ -430,7 +451,7 @@
       "pagina_inicio": 63,
       "pagina_fin": 65,
       "cita_textual": "Para el control de estas emisiones se verificará la cobertura de la carga transportada en camiones y uso de vehículos y maquinaria en buen estado",
-      "id": "C020",
+      "id": "C021",
       "cita_verificada": true,
       "similitud_cita": 98.6,
       "pagina_cita_encontrada": 63
@@ -451,7 +472,7 @@
       "pagina_inicio": 64,
       "pagina_fin": 64,
       "cita_textual": "el Titular deberá realizar mediciones a fin de respaldar que da cumplimiento a dicho estándar, mediante la entrega de informes de seguimiento a la Superintendencia del Medio Ambiente",
-      "id": "C021",
+      "id": "C022",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 64
@@ -472,7 +493,7 @@
       "pagina_inicio": 64,
       "pagina_fin": 64,
       "cita_textual": "se realizará un análisis de olfatometría dinámica en la fase de operación del Proyecto, cuando se encuentren implementadas todas las modificaciones, incluyendo el sistema de abatimiento de olor",
-      "id": "C022",
+      "id": "C023",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 64
@@ -493,7 +514,7 @@
       "pagina_inicio": 64,
       "pagina_fin": 64,
       "cita_textual": "El Proyecto contempla la implementación de un sistema de control de olores en el área de descarga de pesca (desaguadores, trommel y pozos)",
-      "id": "C023",
+      "id": "C024",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 64
@@ -514,7 +535,7 @@
       "pagina_inicio": 64,
       "pagina_fin": 65,
       "cita_textual": "Periódicamente, se realizarán inspecciones, limpieza y mantenciones a la Planta y las unidades auxiliares de apoyo para asegurar su buen funcionamiento",
-      "id": "C024",
+      "id": "C025",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 64
@@ -535,7 +556,7 @@
       "pagina_inicio": 65,
       "pagina_fin": 65,
       "cita_textual": "Camanchaca S.A. realizará anualmente la declaración de emisiones en el Sistema de Registro de Emisiones y Transferencia de Contaminantes RETC",
-      "id": "C025",
+      "id": "C026",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 65
@@ -556,7 +577,7 @@
       "pagina_inicio": 66,
       "pagina_fin": 66,
       "cita_textual": "se utilizarán camiones que cuenten con la revisión técnica al día y con los certificados de control de gases",
-      "id": "C026",
+      "id": "C027",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 66
@@ -577,7 +598,7 @@
       "pagina_inicio": 67,
       "pagina_fin": 67,
       "cita_textual": "Se exigirá a las empresas de transporte la adecuada cobertura y hermeticidad de los vehículos que se usen para el transporte de materiales, residuos e insumos",
-      "id": "C027",
+      "id": "C028",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 67
@@ -598,7 +619,7 @@
       "pagina_inicio": 67,
       "pagina_fin": 67,
       "cita_textual": "Cada informe será cargado en la plataforma electrónica Sistema de Seguimiento Ambiental de la Superintendencia del Medio Ambiente.",
-      "id": "C028",
+      "id": "C029",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 67
@@ -619,7 +640,7 @@
       "pagina_inicio": 68,
       "pagina_fin": 68,
       "cita_textual": "Se establecerá en contrato u orden de servicio de transporte, el cumplimiento de la normativa asociada a las exigencias respecto a dimensiones, peso y restricciones de paso.",
-      "id": "C029",
+      "id": "C030",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 68
@@ -640,7 +661,7 @@
       "pagina_inicio": 68,
       "pagina_fin": 68,
       "cita_textual": "el titular velará por el cumplimiento de las dimensiones máximas indicadas en el Decreto",
-      "id": "C030",
+      "id": "C031",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 68
@@ -661,7 +682,7 @@
       "pagina_inicio": 69,
       "pagina_fin": 69,
       "cita_textual": "anualmente se cumplirá con el proceso de envío de información asociada al desempeño ambiental empresarial",
-      "id": "C031",
+      "id": "C032",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 69
@@ -682,7 +703,7 @@
       "pagina_inicio": 69,
       "pagina_fin": 69,
       "cita_textual": "No se descargarán al sistema de alcantarillado público sustancias consideradas peligrosas",
-      "id": "C032",
+      "id": "C033",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 69
@@ -703,7 +724,7 @@
       "pagina_inicio": 69,
       "pagina_fin": 70,
       "cita_textual": "Los baños químicos serán manejados por una empresa que traslade las aguas servidas hasta un sitio que cuente con resolución sanitaria para su recepción y tratamiento",
-      "id": "C033",
+      "id": "C034",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 69
@@ -724,7 +745,7 @@
       "pagina_inicio": 69,
       "pagina_fin": 70,
       "cita_textual": "Las sustancias químicas y combustibles utilizados se continuarán almacenando, considerando las exigencias de seguridad para dar cumplimiento al D.S. 2222/1978 MINDEF y D.S. 160/2008 MINECON",
-      "id": "C034",
+      "id": "C035",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 69
@@ -745,7 +766,28 @@
       "pagina_inicio": 70,
       "pagina_fin": 70,
       "cita_textual": "autocontrol, disponible en planta en formato físico o digital. En caso de requerir el uso de baños químicos, se mantendrá el registro de la contratación del servicio",
-      "id": "C035",
+      "id": "C036",
+      "cita_verificada": true,
+      "similitud_cita": 100.0,
+      "pagina_cita_encontrada": 70
+    },
+    {
+      "titulo": "Aguas servidas de instalaciones existentes tratadas en la PTAS",
+      "descripcion": "Durante construcción, operación y abandono, usar las instalaciones sanitarias existentes, cuyas aguas servidas se tratan en la planta de tratamiento de aguas servidas.",
+      "tipo": "normativa_aplicable",
+      "componente": "efluentes_riles",
+      "fase": "todas",
+      "frecuencia": null,
+      "plazo": null,
+      "responsable": null,
+      "medio_verificacion": null,
+      "indicador_cumplimiento": null,
+      "normativa_asociada": "D.S. N° 594/99 MINSAL",
+      "seccion_rca": "Considerando 7.5",
+      "pagina_inicio": 71,
+      "pagina_fin": 71,
+      "cita_textual": "se continuarán utilizando instalaciones sanitarias existentes, cuyas aguas servidas son tratadas en la planta de tratamiento de aguas servidas.",
+      "id": "C037",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 70
@@ -766,7 +808,7 @@
       "pagina_inicio": 74,
       "pagina_fin": 74,
       "cita_textual": "Se deberá realizar las mediciones continuas de pH, con un equipo pHmetro y llevar un registro de estas mediciones diarias del efluente",
-      "id": "C036",
+      "id": "C038",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 74
@@ -787,7 +829,28 @@
       "pagina_inicio": 75,
       "pagina_fin": 75,
       "cita_textual": "Una vez obtenida las Resolución que califica ambientalmente favorable el Proyecto se solicitarán las autorizaciones sectoriales a la autoridad.",
-      "id": "C037",
+      "id": "C039",
+      "cita_verificada": true,
+      "similitud_cita": 100.0,
+      "pagina_cita_encontrada": 75
+    },
+    {
+      "titulo": "Traslado de residuos en transportes con autorización sanitaria",
+      "descripcion": "Trasladar los residuos a valorización o disposición en transportes con autorización sanitaria, a lugares ambiental y sanitariamente autorizados.",
+      "tipo": "normativa_aplicable",
+      "componente": "residuos",
+      "fase": "todas",
+      "frecuencia": null,
+      "plazo": null,
+      "responsable": null,
+      "medio_verificacion": null,
+      "indicador_cumplimiento": null,
+      "normativa_asociada": "D.S. N° 594/99 MINSAL",
+      "seccion_rca": "Considerando 7.6",
+      "pagina_inicio": 75,
+      "pagina_fin": 75,
+      "cita_textual": "El traslado de los residuos hacia los sitios de valorización o disposición se realizará a través de transportes que cuenten con autorización sanitaria para ello.",
+      "id": "C040",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 75
@@ -808,7 +871,7 @@
       "pagina_inicio": 75,
       "pagina_fin": 76,
       "cita_textual": "Recinto Portuario de Iquique continuarán siendo declarados a través de los subsistemas SIDREP y SINADER, del RETC, según corresponda, en los plazos definidos para ello.",
-      "id": "C038",
+      "id": "C041",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 75
@@ -829,7 +892,7 @@
       "pagina_inicio": 77,
       "pagina_fin": 77,
       "cita_textual": "El retiro y disposición final de los lodos generados en la planta de tratamiento de aguas servidas se realizará por una empresa autorizada sanitaria y ambientalmente.",
-      "id": "C039",
+      "id": "C042",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 77
@@ -850,7 +913,7 @@
       "pagina_inicio": 77,
       "pagina_fin": 77,
       "cita_textual": "Se informará en el Sistema Ventanilla Única del Registro de Emisiones y Transferencia de Contaminantes RETC las cantidades, tipos y manejo de los productos prioritarios generados en la planta.",
-      "id": "C040",
+      "id": "C043",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 77
@@ -871,7 +934,7 @@
       "pagina_inicio": 78,
       "pagina_fin": 78,
       "cita_textual": "Los residuos peligrosos son almacenados como máximo durante 6 meses y luego enviados a sitios de disposición final con autorización sanitaria y ambiental",
-      "id": "C041",
+      "id": "C044",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 78
@@ -892,7 +955,7 @@
       "pagina_inicio": 78,
       "pagina_fin": 78,
       "cita_textual": "Verificación e inspección de la adecuada segregación, manejo y condiciones de almacenamiento de los residuos peligrosos.",
-      "id": "C042",
+      "id": "C045",
       "cita_verificada": false,
       "similitud_cita": 78.3,
       "pagina_cita_encontrada": null
@@ -913,7 +976,7 @@
       "pagina_inicio": 79,
       "pagina_fin": 79,
       "cita_textual": "no se ocupará, cerrará, obstruirá o desviará los caminos públicos.",
-      "id": "C043",
+      "id": "C046",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 79
@@ -934,7 +997,7 @@
       "pagina_inicio": 79,
       "pagina_fin": 79,
       "cita_textual": "Se mantendrá la inscripción SEC de los estanques de almacenamiento, disponible en Planta.",
-      "id": "C044",
+      "id": "C047",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 79
@@ -955,7 +1018,7 @@
       "pagina_inicio": 80,
       "pagina_fin": 80,
       "cita_textual": "se exigirá que las embarcaciones que realicen descarga de productos tomen las medidas necesarias para evitar verter aguas de lastre, basura o productos, al mar,",
-      "id": "C045",
+      "id": "C048",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 80
@@ -976,7 +1039,7 @@
       "pagina_inicio": 80,
       "pagina_fin": 80,
       "cita_textual": "El titular continuará ejecutando el Programa de Vigilancia Ambiental, en los términos propuestos en el Anexo 11 de la Adenda.",
-      "id": "C046",
+      "id": "C049",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 80
@@ -997,7 +1060,7 @@
       "pagina_inicio": 80,
       "pagina_fin": 80,
       "cita_textual": "aprobado por la Autoridad Marítima, el que será actualizado considerando las nuevas instalaciones.",
-      "id": "C047",
+      "id": "C050",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 80
@@ -1018,7 +1081,7 @@
       "pagina_inicio": 80,
       "pagina_fin": 81,
       "cita_textual": "Carga de informes de Programa de Vigilancia Ambiental en el Sistema de Seguimiento Ambiental de la SMA.",
-      "id": "C048",
+      "id": "C051",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 80
@@ -1039,7 +1102,7 @@
       "pagina_inicio": 80,
       "pagina_fin": 81,
       "cita_textual": "Se mantendrá copia de informes de monitoreo del efluente comparados con los límites de emisión del D.S. N°90/2000",
-      "id": "C049",
+      "id": "C052",
       "cita_verificada": false,
       "similitud_cita": 77.0,
       "pagina_cita_encontrada": null
@@ -1060,7 +1123,7 @@
       "pagina_inicio": 82,
       "pagina_fin": 82,
       "cita_textual": "Anualmente se realiza la solicitud de inspección y levantamiento de observaciones para los Pesqueros de Alta Mar (PAMs) de más de 400 TRG.",
-      "id": "C050",
+      "id": "C053",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 82
@@ -1081,7 +1144,7 @@
       "pagina_inicio": 82,
       "pagina_fin": 83,
       "cita_textual": "El Proyecto contempla el recambio del emisario submarino existente. Al cual se le realizarán mantenciones periódicas para asegurar su correcto funcionamiento.",
-      "id": "C051",
+      "id": "C054",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 82
@@ -1102,7 +1165,7 @@
       "pagina_inicio": 84,
       "pagina_fin": 84,
       "cita_textual": "Estos embalajes deberán haber sido fabricados con madera descortezada y tratada en el país de origen de la madera",
-      "id": "C052",
+      "id": "C055",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 84
@@ -1123,7 +1186,7 @@
       "pagina_inicio": 84,
       "pagina_fin": 84,
       "cita_textual": "El Titular exigirá al proveedor de los equipos a instalar, el cumplimiento de la normativa en el caso que se use madera como elemento de embalaje,",
-      "id": "C053",
+      "id": "C056",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 84
@@ -1144,7 +1207,7 @@
       "pagina_inicio": 84,
       "pagina_fin": 85,
       "cita_textual": "De efectuarse un hallazgo arqueológico o paleontológico durante las actividades de construcción, se procederá según lo indicado en los artículos 26 y 27 de la Ley 17.288/70",
-      "id": "C054",
+      "id": "C057",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 84
@@ -1165,7 +1228,7 @@
       "pagina_inicio": 85,
       "pagina_fin": 86,
       "cita_textual": "La periodicidad del seguimiento de Olores deberá ser de carácter trimestral (4 estaciones del año verano, otoño, invierno y primavera), adicionando reportes de medición de olores durante los periodos de mayor producción",
-      "id": "C055",
+      "id": "C058",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 85
@@ -1186,7 +1249,7 @@
       "pagina_inicio": 86,
       "pagina_fin": 86,
       "cita_textual": "se considera necesario incluir una estación de muestreo al norte del ducto del emisario dentro de la Zona de Protección Litoral (Z.P.L.).",
-      "id": "C056",
+      "id": "C059",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 86
@@ -1207,7 +1270,7 @@
       "pagina_inicio": 86,
       "pagina_fin": 87,
       "cita_textual": "Se mantendrá una cantidad mínima de dichas luminarias, las cuales serán de la menor intensidad posible y todas estarán orientadas hacia el suelo",
-      "id": "C057",
+      "id": "C060",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 86
@@ -1228,7 +1291,7 @@
       "pagina_inicio": 87,
       "pagina_fin": 88,
       "cita_textual": "Los informes trimestrales de resultados se entregarán a la Superintendencia del Medio Ambiente (SMA) y a la Secretaría Regional Ministerial (SEREMI) de Salud correspondiente en un plazo máximo de 2 meses después de ejecutado el Estudio.",
-      "id": "C058",
+      "id": "C061",
       "cita_verificada": true,
       "similitud_cita": 94.8,
       "pagina_cita_encontrada": 88
@@ -1249,7 +1312,7 @@
       "pagina_inicio": 89,
       "pagina_fin": 89,
       "cita_textual": "El informe de resultados se entregará a la Superintendencia del Medio Ambiente (SMA) hasta 3 meses después de ejecutada la evaluación.",
-      "id": "C059",
+      "id": "C062",
       "cita_verificada": true,
       "similitud_cita": 90.9,
       "pagina_cita_encontrada": 89
@@ -1270,7 +1333,7 @@
       "pagina_inicio": 89,
       "pagina_fin": 89,
       "cita_textual": "Ejecución anual de los puntos ‘a’ al ‘e’. La primera ejecución se realizará un año después de la instalación del equipo.",
-      "id": "C060",
+      "id": "C063",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 89
@@ -1291,7 +1354,7 @@
       "pagina_inicio": 90,
       "pagina_fin": 91,
       "cita_textual": "Se habilitará un canal oficial para recepción de quejas por olores molestos y reportes de contingencias ambientales, mediante el correo electrónico",
-      "id": "C061",
+      "id": "C064",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 90
@@ -1312,7 +1375,7 @@
       "pagina_inicio": 91,
       "pagina_fin": 91,
       "cita_textual": "se cuenta con al menos 1.000 kg de cal apagada u otro agente similar, para la neutralización de la pesca que no pueda ser procesada.",
-      "id": "C062",
+      "id": "C065",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 91
@@ -1333,7 +1396,7 @@
       "pagina_inicio": 92,
       "pagina_fin": 92,
       "cita_textual": "La pesca que no pueda ser enviada a terceros para su procesamiento será neutralizada con agente químico, por ejemplo, cal u otro similar,",
-      "id": "C063",
+      "id": "C066",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 92
@@ -1354,7 +1417,7 @@
       "pagina_inicio": 92,
       "pagina_fin": 92,
       "cita_textual": "Se realiza de manera anual una verificación de hermeticidad de estanques, tuberías, desagües, pretiles, estado de las bodegas de almacenamiento de sustancias peligrosas y residuos peligrosos.",
-      "id": "C064",
+      "id": "C067",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 92
@@ -1375,7 +1438,7 @@
       "pagina_inicio": 92,
       "pagina_fin": 92,
       "cita_textual": "Anualmente se realiza al personal una capacitación en materia de actuación ante emergencias.",
-      "id": "C065",
+      "id": "C068",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 92
@@ -1396,7 +1459,7 @@
       "pagina_inicio": 92,
       "pagina_fin": 92,
       "cita_textual": "Ante la ocurrencia de un terremoto que comprometa la operatividad de la Planta, se dará aviso a la Superintendencia del Medio Ambiente (SMA)",
-      "id": "C066",
+      "id": "C069",
       "cita_verificada": false,
       "similitud_cita": 79.7,
       "pagina_cita_encontrada": null
@@ -1417,7 +1480,7 @@
       "pagina_inicio": 92,
       "pagina_fin": 93,
       "cita_textual": "en caso de que esta situación de emergencia genere afectación del medio acuático que conlleve un potencial daño a los recursos hidrobiológicos, se dará aviso al Servicio Nacional de Pesca regional.",
-      "id": "C067",
+      "id": "C070",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 93
@@ -1438,7 +1501,7 @@
       "pagina_inicio": 93,
       "pagina_fin": 93,
       "cita_textual": "Retiro de tierra contaminada con productos químicos, mezclas oleosas que hayan quedado en el suelo, hacia lugar autorizado.",
-      "id": "C068",
+      "id": "C071",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 93
@@ -1459,7 +1522,7 @@
       "pagina_inicio": 94,
       "pagina_fin": 95,
       "cita_textual": "Verificación, reparación o reposición de emisario submarino, sistema de tratamiento de RILes, líneas, estanques, equipos",
-      "id": "C069",
+      "id": "C072",
       "cita_verificada": true,
       "similitud_cita": 90.8,
       "pagina_cita_encontrada": 94
@@ -1480,7 +1543,7 @@
       "pagina_inicio": 95,
       "pagina_fin": 95,
       "cita_textual": "Los estanques, cañerías, válvulas y soporte de estanques se inspeccionan en forma semestral.",
-      "id": "C070",
+      "id": "C073",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 95
@@ -1501,7 +1564,7 @@
       "pagina_inicio": 96,
       "pagina_fin": 96,
       "cita_textual": "los cuales deberán estar aprobados por la Dirección General de Territorio Marítimo y Marina Mercante (DIRECTEMAR), en el marco de la Circular Marítima A-53/003 y A-52/002.",
-      "id": "C071",
+      "id": "C074",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 96
@@ -1522,7 +1585,7 @@
       "pagina_inicio": 96,
       "pagina_fin": 97,
       "cita_textual": "Se deben segregar y disponer los residuos contaminados con hidrocarburos, de manera diferenciada, etiquetada y sellada, según el Plan de Manejo de Residuos de la empresa.",
-      "id": "C072",
+      "id": "C075",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 96
@@ -1543,7 +1606,7 @@
       "pagina_inicio": 98,
       "pagina_fin": 99,
       "cita_textual": "El Jefe de Emergencias debe asegurar que el derrame o fuga fue detenida y que la limpieza se realizó efectivamente, informando a la Autoridad Marítima mediante carta formal",
-      "id": "C073",
+      "id": "C076",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 98
@@ -1564,7 +1627,7 @@
       "pagina_inicio": 99,
       "pagina_fin": 99,
       "cita_textual": "el Jefe de Emergencias determinará dar aviso a los actores asociados a los rubros pesqueros, recreacionales, gastronómicos y turísticos cercanos al Proyecto.",
-      "id": "C074",
+      "id": "C077",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 99
@@ -1585,7 +1648,7 @@
       "pagina_inicio": 100,
       "pagina_fin": 100,
       "cita_textual": "Seguimiento Ambiental de la SMA, del cual se enviará copia a la Gobernación Marítima de Iquique.",
-      "id": "C075",
+      "id": "C078",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 100
@@ -1606,7 +1669,7 @@
       "pagina_inicio": 100,
       "pagina_fin": 100,
       "cita_textual": "Stock permanente de reactivos empleados en el sistema de tratamiento de RILes.",
-      "id": "C076",
+      "id": "C079",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 100
@@ -1627,7 +1690,7 @@
       "pagina_inicio": 100,
       "pagina_fin": 100,
       "cita_textual": "Dichos grupos electrógenos reciben una mantención anual para prevenir desperfectos en caso de una emergencia.",
-      "id": "C077",
+      "id": "C080",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 100
@@ -1648,7 +1711,7 @@
       "pagina_inicio": 101,
       "pagina_fin": 101,
       "cita_textual": "En el caso de que la falla impida operar en su totalidad la planta de RILes, se procederá a detener el proceso productivo hasta arreglar la falla.",
-      "id": "C078",
+      "id": "C081",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 101
@@ -1669,7 +1732,7 @@
       "pagina_inicio": 101,
       "pagina_fin": 101,
       "cita_textual": "Inspección anual por un buzo experto en la materia, para determinar el estado del emisario.",
-      "id": "C079",
+      "id": "C082",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 101
@@ -1690,7 +1753,7 @@
       "pagina_inicio": 102,
       "pagina_fin": 102,
       "cita_textual": "dará aviso a la Autoridad Marítima explicando el hecho, entregando las medidas de contención aplicadas y entregando los plazos para corregir la falla.",
-      "id": "C080",
+      "id": "C083",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 102
@@ -1711,7 +1774,7 @@
       "pagina_inicio": 102,
       "pagina_fin": 102,
       "cita_textual": "Limpieza de las instalaciones en cada término de proceso productivo, una vez rematada la pesca.",
-      "id": "C081",
+      "id": "C084",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 102
@@ -1732,7 +1795,7 @@
       "pagina_inicio": 103,
       "pagina_fin": 103,
       "cita_textual": "Si la falla detectada es menor, la materia prima ingresada se mantendrá en los pozos, por un periodo máximo de 48 horas, hasta que se repare la falla.",
-      "id": "C082",
+      "id": "C085",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 103
@@ -1753,7 +1816,7 @@
       "pagina_inicio": 104,
       "pagina_fin": 104,
       "cita_textual": "Se mantendrán en la Planta, un plano (tamaño grande) de la instalación y ubicación de cada extintor,",
-      "id": "C083",
+      "id": "C086",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 104
@@ -1774,7 +1837,7 @@
       "pagina_inicio": 104,
       "pagina_fin": 105,
       "cita_textual": "Si el Jefe de Emergencia concluye que el incendio comienza a descontrolarse solicita apoyo externo (Bomberos).",
-      "id": "C084",
+      "id": "C087",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 104
@@ -1795,7 +1858,7 @@
       "pagina_inicio": 105,
       "pagina_fin": 105,
       "cita_textual": "Se contará con repuestos de elementos que pueden generar fallas, en planta o en las instalaciones del proveedor del equipo más cercanas.",
-      "id": "C085",
+      "id": "C088",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 105
@@ -1816,7 +1879,7 @@
       "pagina_inicio": 106,
       "pagina_fin": 106,
       "cita_textual": "Como medio de verificación, se mantendrá un “Registro de eventos afectación fauna silvestre”, donde para cada evento se mantendrá la evidencia objetiva necesaria",
-      "id": "C086",
+      "id": "C089",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 106
@@ -1837,7 +1900,7 @@
       "pagina_inicio": 106,
       "pagina_fin": 107,
       "cita_textual": "se dará aviso al Servicio Agrícola y Ganadero (SAG) de la Región de Tarapacá dentro de las primeras 24 horas de ocurrido el incidente",
-      "id": "C087",
+      "id": "C090",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 107
@@ -1858,7 +1921,7 @@
       "pagina_inicio": 108,
       "pagina_fin": 108,
       "cita_textual": "anualmente se realizará la mantención y verificación del buen estado de las rejillas y ductos del sistema de aducción de agua de mar.",
-      "id": "C088",
+      "id": "C091",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 108
@@ -1879,7 +1942,7 @@
       "pagina_inicio": 108,
       "pagina_fin": 108,
       "cita_textual": "el Titular deberá remitir a la Superintendencia del Medio Ambiente la información respecto de las condiciones, compromisos o medidas,",
-      "id": "C089",
+      "id": "C092",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 108
@@ -1900,7 +1963,7 @@
       "pagina_inicio": 109,
       "pagina_fin": 109,
       "cita_textual": "deberá comunicar inmediatamente y por escrito a la Dirección Regional del SEA Servicio de Evaluación Ambiental I Región de Tarapacá la ocurrencia de cambios de titularidad,",
-      "id": "C090",
+      "id": "C093",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 109
@@ -1921,7 +1984,7 @@
       "pagina_inicio": 109,
       "pagina_fin": 109,
       "cita_textual": "el Titular deberá informar inmediatamente a la Secretaría de la Comisión de Evaluación de la Región de Tarapacá y a la Superintendencia del Medio Ambiente, la ocurrencia de impactos ambientales no previstos en la DIA,",
-      "id": "C091",
+      "id": "C094",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 109
@@ -1942,7 +2005,7 @@
       "pagina_inicio": 109,
       "pagina_fin": 109,
       "cita_textual": "el Titular deberá informar a la Superintendencia del Medio Ambiente, al menos con una semana de anticipación, el inicio de cada una de las fases del Proyecto,",
-      "id": "C092",
+      "id": "C095",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 109
@@ -1963,7 +2026,7 @@
       "pagina_inicio": 109,
       "pagina_fin": 109,
       "cita_textual": "el Titular deberá informar a la Superintendencia del Medio Ambiente la realización de la gestión, acto o faena mínima que da cuenta del inicio de la ejecución de obras,",
-      "id": "C093",
+      "id": "C096",
       "cita_verificada": true,
       "similitud_cita": 100.0,
       "pagina_cita_encontrada": 109
