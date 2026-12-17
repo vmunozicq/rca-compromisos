@@ -118,7 +118,7 @@ with tab_m:
     )
     if len(f):
         sel = st.selectbox("Detalle de", f["id"], format_func=lambda i: f"{i} · {f.set_index('id').loc[i, 'titulo']}")
-        d = f.set_index("id").loc[sel]
+        d = f.set_index("id").loc[sel].map(lambda v: None if pd.isna(v) or v == "" else v)
         st.markdown(f"**{d.titulo}** — {d.descripcion}")
         cols = st.columns(3)
         cols[0].markdown(f"**Tipo:** {d.tipo}  \n**Fase:** {d.fase}  \n**Sección:** {d.seccion_rca or '—'}")
