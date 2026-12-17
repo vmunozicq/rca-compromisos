@@ -101,6 +101,12 @@ Validación de la segunda pasada: la segunda pasada se hace y se guarda **antes*
 25 a 78 que no estaban en la primera muestra, leída a mano antes de ver la salida. Mismo criterio de
 aceptación. Las 15 páginas originales ya no sirven para medir la mejora, porque la regla se diseñó mirándolas.
 
+Resultado (muestra 2, semilla 2027, leída a mano por un colega: 23 compromisos): v2 recall 78,3 %,
+precisión 86,4 %, página correcta 88,9 %. No cumple el criterio de aceptación en recall ni en página;
+la herramienta sigue siendo un borrador con revisión humana. Las 5 omisiones de v2 eran condiciones
+descritas en PAS; tras la decisión de contarlas (criterio 5), v3 las encuentra, pero eso se midió en
+la misma muestra y no es independiente: medir v3 requiere una muestra nueva (idealmente de otra RCA).
+
 ## Fuera de alcance
 
 - Interpretar si un compromiso se está cumpliendo (eso requiere evidencia del titular).
