@@ -78,6 +78,11 @@ listas (misma página ±1, similitud de texto ≥ 55).
 | Frecuencia / responsable / medio de verificación correctos (pares) | 36,8 % / 73,7 % / 84,2 % |
 | Tiempo manual | 95 min para 15 páginas (≈ 6 min por página) |
 
+**Lectura frente al criterio de aceptación** ([`docs/modelo.md`](docs/modelo.md): recall ≥ 85 %, precisión ≥ 85 %,
+página correcta ≥ 95 %). Cumple en precisión, pero no en recall (61,3 %) ni en página correcta (94,7 %, al borde).
+Por eso la herramienta sirve como **primer borrador de la matriz, que una persona revisa**, no como reemplazo
+de la lectura de la RCA: lo que propone casi siempre es correcto y trazable a una cita, pero puede omitir obligaciones.
+
 Resultado completo en [`validacion/resultado_RCA_20231000118_Planta_Osorno_sesion.md`](validacion/resultado_RCA_20231000118_Planta_Osorno_sesion.md).
 
 De los 12 compromisos manuales que no se emparejaron, 5 sí están en la extracción pero citados desde otra
