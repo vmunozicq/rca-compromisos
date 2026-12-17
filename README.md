@@ -87,6 +87,36 @@ Resultados por RCA:
 | Viña MontGras, bodega y planta de RILes (exp. 2159859806) | 300 | Sesión Claude Code | 84 | 84 (100 %) | 75 % |
 | Planta Osorno, Envases Impresos (20231000118) | 79 | _pendiente_ | | | |
 
+### Recall contra las fichas de la propia RCA
+
+Mientras no esté la extracción manual completa, hay una referencia que no escribió Claude: las fichas
+numeradas que la autoridad pone en los considerandos 6 a 10 de toda RCA (una por PAS, norma aplicable,
+condición, compromiso voluntario y riesgo del plan de contingencias). `python -m rca_extractor referencia`
+las corta con expresiones regulares fijas y marca como cubierta cada ficha que contiene la cita textual
+de al menos un compromiso extraído. Detalle ficha por ficha en
+[`validacion/recall_referencia.md`](validacion/recall_referencia.md) y en `data/reference/fichas_<RCA>.csv`.
+
+| RCA | Fichas | Recall bruto | Sin fichas con "control: No aplica" | Contando la misma obligación ya extraída en otra ficha |
+| --- | --- | --- | --- | --- |
+| Camanchaca | 62 | 74,2 % (46/62) | 78,0 % (46/59) | 91,5 % (54/59) |
+| Viña MontGras | 81 | 86,4 % (70/81) | 88,6 % (70/79) | 93,7 % (74/79) |
+
+Las fichas de condiciones, compromisos voluntarios y contingencias quedaron todas cubiertas (50 de 50).
+Lo que falta está en la normativa aplicable, donde la RCA repite la misma medida bajo varias normas
+(por ejemplo, revisión técnica al día para el D.S. 54 y el D.S. 4) y el extractor la anota una vez.
+De las 10 fichas que quedan sin cubrir (5 por RCA), en una revisión preliminar <!-- TODO(Vicente): confirmar --> solo
+una obligación parece omitida de verdad: la planta de tratamiento de aguas servidas de Camanchaca (PAS 138,
+pág. 53, y las fichas del D.S. 594 y el Código Sanitario que la mencionan, pág. 72). Las demás son
+obligaciones genéricas (someterse al SEIA) o compromisos que el extractor agrupó y citó desde la ficha vecina.
+
+Qué **no** mide: precisión, omisiones dentro de una ficha ya cubierta, ni los considerandos 4, 5 y 12 a 18.
+Tampoco es una prueba ciega: la extracción se hizo leyendo el mismo documento ordenado por esas fichas.
+Por eso no reemplaza la validación manual de arriba.
+
+**Citas verificadas.** Cada compromiso trae una cita literal que se busca en la página citada
+(similitud ≥ 85/100): 90 de 93 en Camanchaca y 84 de 84 en MontGras. Eso mide que el extractor no
+inventa texto, no que no falte nada.
+
 **Cómo se generaron.** Los resultados publicados se extrajeron dentro de una sesión de Claude Code
 (modelo `claude-opus-5-5`), sin llamar a la API: Claude leyó el texto por página y escribió cada compromiso
 en `data/sesion/<RCA>.jsonl` con el mismo esquema que usa la API. `python -m rca_extractor sesion` los pasa por
@@ -127,12 +157,13 @@ Las extracciones hechas en sesión se arman con `python -m rca_extractor sesion 
 ## 6. Estructura
 
 ```
-src/rca_extractor/   núcleo: pdf_text, extractor, verificacion, excel, evaluacion, schema, prompts
+src/rca_extractor/   núcleo: pdf_text, extractor, verificacion, excel, evaluacion, referencia, schema, prompts
 app/                 interfaz Streamlit (solo lee resultados)
 tests/               pytest sin red: RCA sintética + cliente falso de la API
 data/raw/            fuentes.json (los PDF se descargan, no se versionan)
 data/processed/      resultados JSON y matrices Excel (sí se versionan: los lee la demo)
-validacion/          plantilla manual, revisión y resultado de la validación
+validacion/          plantilla manual, revisión y resultado de la validación; recall contra fichas
+data/reference/      fichas de referencia de cada RCA (CSV, generadas por `referencia`)
 docs/                modelo de una página
 ```
 

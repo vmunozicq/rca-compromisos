@@ -57,6 +57,17 @@ del modelo. Se emparejan manual y automático (misma página ±1, similitud de t
 Criterio de aceptación propuesto (a confirmar por Vicente): recall ≥ 85 % y precisión ≥ 85 %,
 página correcta ≥ 95 %. Bajo eso, la herramienta solo sirve como borrador y el README lo dirá así.
 
+## Validación complementaria: fichas de la propia RCA
+
+Referencia independiente del modelo: cada ficha numerada de los considerandos 6 a 10 (PAS, normas,
+condiciones, compromisos voluntarios, contingencias). Una ficha está cubierta si contiene la cita de algún
+compromiso extraído (umbral 85, el mismo de las citas). Una ficha no cubierta cuya "Forma de cumplimiento"
+es casi idéntica (≥ 88, el umbral de duplicados) a la de una ficha cubierta se cuenta aparte como "misma
+obligación". Mide recall a nivel de ficha, no precisión. Código: `src/rca_extractor/referencia.py`.
+
+TODO(Vicente): confirmar que este criterio es aceptable como validación complementaria y si las fichas
+con "Forma de control y seguimiento: No aplica" deben excluirse del denominador.
+
 ## Fuera de alcance
 
 - Interpretar si un compromiso se está cumpliendo (eso requiere evidencia del titular).

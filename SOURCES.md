@@ -24,4 +24,6 @@ Reglas:
 - Los PDF no se versionan; `python -m rca_extractor descargar` los baja y comprueba el SHA-256.
 - Los resultados en `data/processed/` son derivados (extracción automática) y llevan el SHA-256 del
   PDF de origen en sus metadatos.
+- `data/reference/fichas_<RCA>.csv` también es derivado: las fichas de los considerandos 6 a 10 cortadas
+  del texto de cada RCA por `python -m rca_extractor referencia` (página y primeros 160 caracteres como cita).
 - No se usan documentos internos de ninguna empresa.

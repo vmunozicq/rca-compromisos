@@ -7,6 +7,7 @@
     python -m rca_extractor excel data/processed/RCA_x.json
     python -m rca_extractor plantilla data/raw/RCA_x.pdf   # plantilla de validación manual
     python -m rca_extractor evaluar --manual validacion/manual_x.xlsx --auto data/processed/RCA_x.json
+    python -m rca_extractor referencia data/processed/RCA_x_sesion.json ...  # recall contra las fichas de la RCA
 """
 
 from __future__ import annotations
@@ -134,6 +135,31 @@ def cmd_evaluar(args) -> None:
     ev.guardar_metricas(m, base.with_suffix(".json"))
 
 
+def cmd_referencia(args) -> None:
+    """Recall parcial contra las fichas numeradas de la propia RCA
+    (considerandos 6 a 10). Escribe un CSV por RCA en data/reference/ y un
+    resumen en validacion/recall_referencia.md."""
+    from . import referencia as rf
+    from .extractor import cargar
+    from .pdf_text import leer_paginas
+
+    resumenes, por_rca = [], {}
+    for js in map(Path, args.auto):
+        auto = cargar(js)
+        pdf = RAW / auto.metadatos.archivo
+        unidades, texto = rf.segmentar(leer_paginas(pdf))
+        rf.cubrir(unidades, auto, texto)
+        rf.marcar_misma_obligacion(unidades)
+        csv = rf.guardar_csv(unidades, RAIZ / "data" / "reference" / f"fichas_{pdf.stem}.csv")
+        s = rf.resumir(unidades, pdf.stem)
+        resumenes.append(s)
+        por_rca[pdf.stem] = unidades
+        print(f"{pdf.stem}: {s.n_cubiertas}/{s.n_unidades} fichas cubiertas → {csv.relative_to(RAIZ)}")
+    md = rf.reporte_markdown(resumenes, por_rca)
+    (VALIDACION / "recall_referencia.md").write_text(md, encoding="utf-8")
+    print(md)
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="rca_extractor", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -162,6 +188,9 @@ def main(argv=None) -> None:
     v.add_argument("--auto", required=True)
     v.add_argument("--revision")
     v.set_defaults(fn=cmd_evaluar)
+    r = sub.add_parser("referencia")
+    r.add_argument("auto", nargs="+", help="JSON de data/processed/")
+    r.set_defaults(fn=cmd_referencia)
     args = ap.parse_args(argv)
     if args.cmd == "extraer" and not args.pdf and not args.todas:
         ap.error("indica uno o más PDF, o --todas")
